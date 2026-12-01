@@ -141,7 +141,6 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: non
 .lang-list li[aria-selected='true'] { font-weight: 600; }
 .lang-list .machine-note { margin-inline-start: auto; padding-inline-start: var(--space-3); font-size: var(--text-xs); color: var(--muted); font-weight: 400; }
 .lang-list li.active .machine-note { color: inherit; }
-.lang-badge { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 14px; background: var(--badge); color: var(--badge-text); font-size: 8px; font-weight: 700; letter-spacing: 0.02em; line-height: 1; }
 .theme-switch { display: inline-flex; height: 2.25rem; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); padding: 2px; gap: 2px; }
 .theme-switch button { display: flex; align-items: center; justify-content: center; width: 2rem; border: 0; border-radius: 4px; background: none; color: var(--muted); cursor: pointer; }
 .theme-switch button { transition: background-color 0.15s, color 0.15s; }
@@ -443,4 +442,5 @@ button.primary:disabled { opacity: 0.5; cursor: default; }
 /* Job ads and letters are German or English: always laid out left to right. */
 [dir='rtl'] :is(.description, .letter-text) { direction: ltr; text-align: left; }
 /* Short single lines still line up with the rest of the page (right), only long texts start on the left. */
-[dir='rtl'] :is(.company, .facts dd, .saved-title, .version-preview) { text-align: right; }
+/* Fields line up on the right like the rest of the page; Latin text inside them still runs left to right. */
+[dir='rtl'] :is(.company, .facts dd, .saved-title, .version-preview, input, textarea) { text-align: right; }
