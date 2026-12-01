@@ -1,5 +1,7 @@
 # job-search-tool
 
+![The search page with filters, half in the dark theme, half in the light theme](docs/banner.png)
+
 My tool for searching job ads from the Bundesagentur für Arbeit (via the [Jobsuche API](https://github.com/bundesAPI/jobsuche-api)) and writing application letters for them. It runs on your own computer, or online at https://voidcrowned.github.io/job-search-tool/.
 
 ## Run it
