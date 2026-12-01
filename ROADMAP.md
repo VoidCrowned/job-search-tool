@@ -42,3 +42,6 @@
 - [x] Save searches and show them on the start page (#107)
 - [x] Own instructions for Claude, per profile and per letter (#110)
 - [x] Colour theme from my terminal colours, clearer buttons (#114)
+- [ ] Plain-language summary of a job ad (#126)
+- [ ] Automated accessibility check for every page (#127)
+- [ ] Application tracker (#128)
