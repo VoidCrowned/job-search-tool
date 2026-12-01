@@ -154,6 +154,19 @@ export const tr: Messages = {
     light: 'Açık',
     dark: 'Koyu',
   },
+  reading: {
+    label: 'Okuma ayarları',
+    textSize: 'Metin boyutu',
+    smaller: 'Daha küçük metin',
+    larger: 'Daha büyük metin',
+    spacing: 'Aralık',
+    normal: 'Normal',
+    wide: 'Geniş',
+    font: 'Yazı tipi',
+    system: 'Sistem',
+    reset: 'Sıfırla',
+    fontNote: 'Bu yazı tiplerinde olmayan harfler sistem yazı tipinde kalır.',
+  },
 
   search: {
     what: 'Ne',

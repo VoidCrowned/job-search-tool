@@ -8,6 +8,7 @@ import { resetResultsScroll } from './resultsView.ts';
 import { SearchPage } from './SearchPage.tsx';
 import { SavedSearchesPage } from './SavedSearches.tsx';
 import { ThemeSelect } from './theme.tsx';
+import { ReadingSelect } from './reading.tsx';
 import { appHref, onLinkClick, useLocation } from './router.ts';
 
 function Route({ pathname, search }: { pathname: string; search: string }) {
@@ -78,6 +79,7 @@ function Shell() {
         </nav>
         <div className="header-controls">
           <LanguageSelect />
+          <ReadingSelect />
           <ThemeSelect />
         </div>
       </header>

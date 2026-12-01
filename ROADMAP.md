@@ -45,4 +45,4 @@
 - [ ] Plain-language summary of a job ad (#126)
 - [x] Automated accessibility check for every page (#127)
 - [ ] Application tracker (#128)
-- [ ] Reading settings: text size, spacing, reading-friendly font (#132)
+- [x] Reading settings: text size, spacing, reading-friendly font (#132)

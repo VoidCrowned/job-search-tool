@@ -155,6 +155,20 @@ export const en = {
     light: 'Light',
     dark: 'Dark',
   },
+  reading: {
+    label: 'Reading settings',
+    textSize: 'Text size',
+    smaller: 'Smaller text',
+    larger: 'Larger text',
+    spacing: 'Spacing',
+    normal: 'Normal',
+    wide: 'Wide',
+    font: 'Font',
+    system: 'System',
+    reset: 'Reset',
+    /** Shown only in languages whose script the reading fonts don't cover (Cyrillic, Arabic): see reading.tsx. */
+    fontNote: 'Letters these fonts don\'t have stay in the system font.',
+  },
 
   search: {
     what: 'What',
