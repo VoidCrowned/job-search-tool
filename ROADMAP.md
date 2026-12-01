@@ -39,3 +39,4 @@
 
 ## Later
 - [ ] More display languages (#18)
+- [ ] Save searches and show them on the start page (#107)
