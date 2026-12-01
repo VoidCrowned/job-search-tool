@@ -70,15 +70,27 @@ export function FlagUA() {
   );
 }
 
-/**
- * A language without one country (Arabic) or whose speakers here come from many countries (Russian): a small
- * tile with the language code instead of a flag, the same size as the flags.
- */
-export function LanguageBadge({ code }: { code: string }) {
+export function FlagRU() {
   return (
-    <span className="flag lang-badge" aria-hidden="true">
-      {code.toUpperCase()}
-    </span>
+    <svg {...flag} viewBox="0 0 9 6">
+      <rect width="9" height="2" fill="#fff" />
+      <rect width="9" height="2" y="2" fill="#0039A6" />
+      <rect width="9" height="2" y="4" fill="#D52B1E" />
+    </svg>
+  );
+}
+
+/**
+ * Arabic: Saudi Arabia's flag, the usual choice in language menus. Simplified: the script becomes a white band,
+ * since it is unreadable at this size (like Spain's coat of arms above).
+ */
+export function FlagSA() {
+  return (
+    <svg {...flag} viewBox="0 0 30 20">
+      <rect width="30" height="20" fill="#006C35" />
+      <rect x="8" y="6" width="14" height="3.2" rx="1.2" fill="#fff" />
+      <path d="M8 13.2h13.2l1.6-1v2H8z" fill="#fff" />
+    </svg>
   );
 }
 

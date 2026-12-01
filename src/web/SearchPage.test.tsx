@@ -186,11 +186,11 @@ describe('search page', () => {
       'Türkçemachine-translated',
       'Polskimachine-translated',
       'Українськаmachine-translated',
-      'RUРусскийmachine-translated',
-      'ARالعربيةmachine-translated',
+      'Русскийmachine-translated',
+      'العربيةmachine-translated',
     ]);
     expect(within(list).getByRole('option', { name: 'English' }).getAttribute('aria-selected')).toBe('true');
-    expect(within(list).getAllByRole('option').every((o) => o.querySelector('.flag'))).toBe(true);
+    expect(within(list).getAllByRole('option').every((o) => o.querySelector('svg.flag'))).toBe(true);
     fireEvent.keyDown(list, { key: 'ArrowDown' });
     fireEvent.keyDown(list, { key: 'Enter' });
     expect(screen.getByRole('button', { name: 'Idioma: Español' })).toBeTruthy();

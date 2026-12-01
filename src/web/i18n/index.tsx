@@ -1,6 +1,6 @@
 // Display language: provider, hook and language detection.
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
-import { FlagDE, FlagES, FlagGB, FlagPL, FlagTR, FlagUA, LanguageBadge } from '../icons.tsx';
+import { FlagDE, FlagES, FlagGB, FlagPL, FlagRU, FlagSA, FlagTR, FlagUA } from '../icons.tsx';
 import { de } from './de.ts';
 import { en, type Messages } from './en.ts';
 import { es } from './es.ts';
@@ -84,8 +84,8 @@ const FLAGS: Record<Lang, () => ReactNode> = {
   tr: FlagTR,
   pl: FlagPL,
   uk: FlagUA,
-  ru: () => <LanguageBadge code="ru" />,
-  ar: () => <LanguageBadge code="ar" />,
+  ru: FlagRU,
+  ar: FlagSA,
 };
 /** Checked translations first, then the machine-translated ones. */
 const ORDER: Lang[] = ['de', 'en', 'es', 'tr', 'pl', 'uk', 'ru', 'ar'];
