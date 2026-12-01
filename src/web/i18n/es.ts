@@ -185,7 +185,7 @@ export const es: Messages = {
   },
 
   card: {
-    writeApplication: 'Escribir candidatura',
+    writeApplication: 'Postularse',
     publishedOn: (date) => `Publicado el ${date}`,
     homeOffice: 'Teletrabajo',
     externalAd: 'Anuncio externo',
@@ -199,7 +199,7 @@ export const es: Messages = {
     loading: 'Cargando búsquedas guardadas…',
     empty: 'Aún no hay búsquedas guardadas. Haz una búsqueda y pulsa «Guardar búsqueda» encima de los resultados.',
     save: 'Guardar búsqueda',
-    isSaved: 'Guardada ✓',
+    isSaved: 'Guardada',
     isSavedTitle: 'Guardada. Haz clic para quitarla de tus búsquedas guardadas.',
     full: (max) => `Lista llena (${max} de ${max})`,
     fullTitle: 'Quita una búsqueda guardada para guardar esta.',
@@ -212,7 +212,7 @@ export const es: Messages = {
   },
 
   tools: {
-    backToTop: '↑ Volver arriba',
+    backToTop: 'Volver arriba',
     collapseAll: (n) => `Contraer todo (${n})`,
   },
 

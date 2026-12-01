@@ -1,4 +1,5 @@
 // Floating buttons: "Back to top" once you've scrolled down, "Collapse all" while any card is open.
+import { BackToTopIcon, CollapseAllIcon } from './ButtonIcons.tsx';
 import { useEffect, useState } from 'react';
 import { useT } from './i18n/index.tsx';
 
@@ -28,12 +29,14 @@ export function PageTools({ expandedCount, onCollapseAll }: { expandedCount: num
   return (
     <div className="page-tools">
       {expandedCount > 0 && (
-        <button type="button" data-icon="▴" onClick={onCollapseAll}>
+        <button type="button" onClick={onCollapseAll}>
+          <CollapseAllIcon />
           {t.tools.collapseAll(expandedCount)}
         </button>
       )}
       {scrolledDown && (
         <button type="button" onClick={toTop}>
+          <BackToTopIcon />
           {t.tools.backToTop}
         </button>
       )}

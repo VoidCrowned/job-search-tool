@@ -130,7 +130,7 @@ describe('letter panel', () => {
     render(<App />);
     const first = searchFixture.ergebnisliste[0];
     fireEvent.click(await screen.findByText(first.stellenangebotsTitel));
-    const link = await within(screen.getByText(first.stellenangebotsTitel).closest('li')!).findByText('Write application');
+    const link = await within(screen.getByText(first.stellenangebotsTitel).closest('li')!).findByText('Apply');
     expect(link.getAttribute('href')).toBe(`/job/${first.referenznummer}#letter`);
   });
 
