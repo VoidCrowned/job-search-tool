@@ -15,6 +15,7 @@ afterEach(() => {
   cleanup();
   vi.unstubAllGlobals();
   localStorage.clear();
+  sessionStorage.clear();
 });
 
 describe('search page', () => {
@@ -23,6 +24,21 @@ describe('search page', () => {
     render(<App />);
     expect(screen.getByText(/Enter a job title or a place/)).toBeTruthy();
     expect(fetch).not.toHaveBeenCalled();
+  });
+
+  it('start page: intro and example searches that run on click', async () => {
+    const fetch = mockFetch(searchFixture);
+    render(<App />);
+    expect(screen.getByText(/Search job ads from the Bundesagentur für Arbeit/)).toBeTruthy();
+    const examples = within(screen.getByRole('list', { name: 'Example searches' })).getAllByRole('link');
+    expect(examples.map((a) => a.textContent)).toEqual(['Pflege, Hamburg', 'Softwareentwickler, Berlin', 'Erzieher, München', 'Elektriker, Köln']);
+    expect(examples[0].getAttribute('href')).toBe('/?was=Pflege&wo=Hamburg');
+    fireEvent.click(examples[0]);
+    expect(window.location.pathname + window.location.search).toBe('/?was=Pflege&wo=Hamburg');
+    expect(await screen.findByText(searchFixture.ergebnisliste[0].stellenangebotsTitel)).toBeTruthy();
+    expect((screen.getByPlaceholderText('Job title, keyword') as HTMLInputElement).value).toBe('Pflege');
+    expect(screen.queryByRole('list', { name: 'Example searches' })).toBeNull();
+    expect(fetch).toHaveBeenCalledTimes(1);
   });
 
   it('shows results from the URL query', async () => {

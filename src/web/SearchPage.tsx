@@ -56,13 +56,41 @@ export function SearchPage({ search }: { search: string }) {
     <>
       <SearchForm search={search} initial={params} />
       <section aria-live="polite" className="results">
-        {result.state === 'idle' && <p className="hint">{t.search.idle}</p>}
+        {result.state === 'idle' && <StartPage />}
         {result.state === 'loading' && <ResultsSkeleton label={t.search.loading} />}
         {result.state === 'error' && <p className="error">{errorText(result.error, t)}</p>}
         {/* Keyed on the query so expanded cards reset for a new search or page. */}
         {result.state === 'done' && <Results key={query} query={query} data={result.data} params={params} />}
       </section>
     </>
+  );
+}
+
+/** Example searches on the start page: German terms, since the job ads are German. */
+const EXAMPLES: { was: string; wo: string }[] = [
+  { was: 'Pflege', wo: 'Hamburg' },
+  { was: 'Softwareentwickler', wo: 'Berlin' },
+  { was: 'Erzieher', wo: 'München' },
+  { was: 'Elektriker', wo: 'Köln' },
+];
+
+/** Shown before the first search: what the site does, plus a few searches to click. */
+function StartPage() {
+  const t = useT();
+  return (
+    <div className="start">
+      <p className="start-intro">{t.search.intro}</p>
+      <p className="hint">{t.search.idle}</p>
+      <ul className="examples" aria-label={t.search.examples}>
+        {EXAMPLES.map((ex) => (
+          <li key={ex.was}>
+            <a className="button" href={appHref(`/?${new URLSearchParams(ex)}`)} onClick={onLinkClick}>
+              {ex.was}, {ex.wo}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 

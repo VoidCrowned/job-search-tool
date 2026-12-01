@@ -167,7 +167,9 @@ export const en = {
     workingTime: 'Working time',
     contract: 'Contract',
     includeTempAgencies: 'Include temporary agency jobs',
-    idle: 'Enter a job title or a place to start.',
+    intro: 'Search job ads from the Bundesagentur für Arbeit and write your applications right here.',
+    idle: 'Enter a job title or a place, or try an example:',
+    examples: 'Example searches',
     loading: 'Searching…',
     noResults: 'No jobs found. Try a wider radius or fewer filters.',
     count: (total: string, place: string | undefined, from: number, to: number) =>

@@ -156,6 +156,11 @@ label.check { display: inline-flex; gap: var(--space-2); align-items: center; fo
 /* Results */
 .results { margin-top: var(--space-5); }
 .hint { color: var(--muted); }
+.start-intro { font-size: var(--text-md); margin: 0 0 var(--space-2); }
+.start .hint { margin: 0 0 var(--space-3); }
+.examples { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.examples .button { color: var(--text); }
+.examples .button:hover { border-color: var(--accent); color: var(--accent); }
 .error { color: var(--error); }
 .count { color: var(--muted); margin: 0 0 var(--space-3); }
 .job-list { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-2); }
