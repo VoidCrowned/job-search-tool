@@ -40,6 +40,48 @@ export function FlagES() {
   );
 }
 
+/** Türkiye's flag: crescent and star. */
+export function FlagTR() {
+  return (
+    <svg {...flag} viewBox="0 0 30 20">
+      <rect width="30" height="20" fill="#E30A17" />
+      <circle cx="10" cy="10" r="5" fill="#fff" />
+      <circle cx="11.25" cy="10" r="4" fill="#E30A17" />
+      <polygon points="12.5,10 14.19,9.41 14.23,7.62 15.31,9.05 17.02,8.53 16,10 17.02,11.47 15.31,10.95 14.23,12.38 14.19,10.59" fill="#fff" />
+    </svg>
+  );
+}
+
+export function FlagPL() {
+  return (
+    <svg {...flag} viewBox="0 0 8 5">
+      <rect width="8" height="5" fill="#fff" />
+      <rect width="8" height="2.5" y="2.5" fill="#DC143C" />
+    </svg>
+  );
+}
+
+export function FlagUA() {
+  return (
+    <svg {...flag} viewBox="0 0 3 2">
+      <rect width="3" height="1" fill="#0057B7" />
+      <rect width="3" height="1" y="1" fill="#FFD700" />
+    </svg>
+  );
+}
+
+/**
+ * A language without one country (Arabic) or whose speakers here come from many countries (Russian): a small
+ * tile with the language code instead of a flag, the same size as the flags.
+ */
+export function LanguageBadge({ code }: { code: string }) {
+  return (
+    <span className="flag lang-badge" aria-hidden="true">
+      {code.toUpperCase()}
+    </span>
+  );
+}
+
 const icon = {
   width: 18,
   height: 18,

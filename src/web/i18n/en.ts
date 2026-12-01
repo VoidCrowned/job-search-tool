@@ -17,6 +17,8 @@ export const en = {
     dataSource: 'Data:',
     staysInBrowser: 'Your key, profile and letters stay in this browser.',
     privacy: 'Privacy',
+    machineTranslated: 'machine-translated',
+    machineNotice: 'This translation was made by machine and has not been checked by a native speaker.',
     pageTitle: (what?: string) => (what ? `${what} · Jobsuche` : 'Jobsuche'),
   },
 
