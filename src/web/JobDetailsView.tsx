@@ -91,11 +91,11 @@ export function JobDetailsView({
 
       <div className="actions">
         {job.externeURL && externalHost && (
-          <a className="button primary" href={job.externeURL} target="_blank" rel="noopener noreferrer">
+          <a className="button primary" data-icon="↗" href={job.externeURL} target="_blank" rel="noopener noreferrer">
             {t.job.fullAdOn(externalHost)}
           </a>
         )}
-        <a className={job.externeURL ? 'button' : 'button primary'} href={jobPageUrl(job.referenznummer)} target="_blank" rel="noopener noreferrer">
+        <a className={job.externeURL ? 'button' : 'button primary'} data-icon="↗" href={jobPageUrl(job.referenznummer)} target="_blank" rel="noopener noreferrer">
           {t.job.viewOriginal}
         </a>
       </div>

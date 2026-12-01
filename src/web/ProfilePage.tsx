@@ -117,11 +117,11 @@ function KeySettings() {
             </div>
           </div>
           <div className="key-actions">
-            <button type="submit" className="primary" disabled={!typed || state.kind === 'working'}>
+            <button type="submit" className="primary" data-icon="✓" disabled={!typed || state.kind === 'working'}>
               <StableLabel labels={[t.profile.key.save, t.profile.key.isSetButton]} show={typed || !status?.set ? 0 : 1} />
             </button>
             {status?.set && (
-              <button type="button" className="button danger" onClick={remove} disabled={state.kind === 'working'}>
+              <button type="button" className="button danger" data-icon="✕" onClick={remove} disabled={state.kind === 'working'}>
                 {t.profile.key.remove}
               </button>
             )}
@@ -213,10 +213,10 @@ function BackupSection({ onImported }: { onImported: () => void }) {
         </label>
       )}
       <div className="key-actions">
-        <button type="button" className="button" onClick={exportData} disabled={state.kind === 'working'}>
+        <button type="button" className="button" data-icon="⇩" onClick={exportData} disabled={state.kind === 'working'}>
           {t.profile.backup.export}
         </button>
-        <button type="button" className="button" onClick={() => fileRef.current?.click()} disabled={state.kind === 'working'}>
+        <button type="button" className="button" data-icon="⇧" onClick={() => fileRef.current?.click()} disabled={state.kind === 'working'}>
           {t.profile.backup.import}
         </button>
         <input
@@ -284,7 +284,7 @@ function ProfileForm({ initial }: { initial: Profile }) {
   return (
     <form className="profile-form" onSubmit={submit}>
       <div className="example-row">
-        <button type="button" className="button" onClick={loadExample}>
+        <button type="button" className="button" data-icon={'\u263a\ufe0e'} onClick={loadExample}>
           {t.profile.loadExample}
         </button>
         <small className="hint">{t.profile.exampleHint}</small>
@@ -321,7 +321,7 @@ function ProfileForm({ initial }: { initial: Profile }) {
         </fieldset>
       ))}
       <div className="form-actions">
-        <button type="submit" className="primary" disabled={!dirty || status.kind === 'saving'}>
+        <button type="submit" className="primary" data-icon="✓" disabled={!dirty || status.kind === 'saving'}>
           {/* "Saved" while the form matches what is stored; "Save profile" as soon as anything differs. */}
           <StableLabel
             labels={[t.profile.save, t.profile.saving, t.profile.saved]}

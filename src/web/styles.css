@@ -11,9 +11,9 @@
   --accent: #6235ff;
   --on-accent: #ffffff;
   --primary: #6235ff;
-  --on-primary: #ffffff;
-  --primary-hover: #4a1fe0;
-  --on-primary-hover: #ffffff;
+  --on-primary: #e4e4ff;
+  --primary-hover: #8372fd;
+  --on-primary-hover: #0a0514;
   --link: #0070c0;
   --error: #ad0041;
   --on-error: #ffffff;
@@ -203,7 +203,7 @@ input:not([type='checkbox']):hover, select:hover, textarea:hover { border-color:
   color: var(--on-accent);
 }
 :is(.button, button.button, .small-button, .switch-button, .page-tools button, .chip-remove):hover:not(:disabled) .caret { color: inherit; }
-:is(button, a).danger, button.chip-remove { border-color: var(--error); }
+:is(button, a).danger, button.chip-remove { border-color: var(--error); color: var(--error); }
 :is(:is(button, a).danger, button.chip-remove):hover:not(:disabled) { background: var(--error); color: var(--on-error); }
 button.primary, .button.primary {
   padding: var(--space-2) var(--space-6);
@@ -262,7 +262,17 @@ label.check { display: inline-flex; gap: var(--space-2); align-items: center; fo
 .count-row .hint { margin: 0; }
 .save-search { display: inline-flex; align-items: center; gap: var(--space-3); margin-left: auto; font-size: var(--text-sm); }
 .small-button { padding: var(--space-1) var(--space-3); border-radius: 6px; font-size: var(--text-sm); }
-.small-button.active { background: var(--accent); color: var(--on-accent); font-weight: 600; }
+button.primary.small { padding: var(--space-1) var(--space-3); font-size: var(--text-sm); }
+
+/* Every button: bold text, and a small Unicode icon in front (data-icon), hidden from screen readers. */
+button, .button { font-weight: 600; }
+[data-icon]::before {
+  content: attr(data-icon);
+  content: attr(data-icon) / '';
+  display: inline-block;
+  margin-right: 0.45em;
+  font-weight: 400;
+}
 .job-list { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-2); }
 .job-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: var(--space-3) var(--space-4); }
 .job-card { transition: border-color 0.15s, box-shadow 0.15s; }
@@ -361,7 +371,7 @@ label.check { display: inline-flex; gap: var(--space-2); align-items: center; fo
 .secret-input .reveal:hover, .secret-input .reveal[aria-pressed='true'] { color: var(--accent); }
 /* Labels that switch text but keep the button's size (see StableLabel). */
 .stable-label { display: inline-grid; }
-.stable-label > span { grid-area: 1 / 1; }
+.stable-label > span { grid-area: 1 / 1; justify-self: start; }
 .stable-label-hidden { visibility: hidden; }
 button:disabled { cursor: default; }
 textarea { font: inherit; padding: var(--space-2) var(--space-2); border: 1px solid var(--border); border-radius: 6px; background: var(--surface-inset); color: var(--strong); resize: vertical; transition: border-color 0.15s, box-shadow 0.15s; }
