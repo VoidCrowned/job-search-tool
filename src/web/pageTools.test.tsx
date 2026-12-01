@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { App } from './App.tsx';
 import { clearJobDetailsCache } from './jobDetails.ts';
 import { fakeApi } from './testing/fakeApi.ts';
@@ -45,8 +45,12 @@ describe('page tools', () => {
     vi.stubGlobal('scrollTo', scroll);
     render(<App />);
     await screen.findByText(first.stellenangebotsTitel);
-    scrollTo(SCROLL_THRESHOLD + 1);
-    fireEvent.click(screen.getByText(/Back to top/));
+    // Scroll until the page reacts: under load, its scroll listener can be added a moment after the results show.
+    const toTop = await waitFor(() => {
+      scrollTo(SCROLL_THRESHOLD + 1);
+      return screen.getByText(/Back to top/);
+    });
+    fireEvent.click(toTop);
     expect(scroll).toHaveBeenCalledWith(expect.objectContaining({ top: 0 }));
     scrollTo(0);
     expect(screen.queryByText(/Back to top/)).toBeNull();

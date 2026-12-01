@@ -24,6 +24,7 @@ export function fakeApi(overrides: Record<string, Handler> = {}) {
     if (url.startsWith('/api/letters/')) return json({ refnr: decodeURIComponent(url.split('/')[3]), jobTitle: '', versions: [] });
     if (url === '/api/profile') return json(emptyProfile());
     if (url === '/api/config') return json({ ai: false });
+    if (url === '/api/searches') return init?.method === 'PUT' ? json(JSON.parse(init.body as string)) : json([]);
     return json({ error: 'Not found.' }, 404);
   });
   vi.stubGlobal('fetch', fn);

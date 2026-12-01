@@ -11,6 +11,7 @@ export const es: Messages = {
     notFound: 'Página no encontrada.',
     backToSearch: 'Volver a la búsqueda',
     profile: 'Perfil',
+    savedSearches: 'Búsquedas guardadas',
     dataSource: 'Datos:',
     staysInBrowser: 'Tu clave, perfil y cartas se quedan en este navegador.',
     privacy: 'Privacidad',
@@ -49,7 +50,7 @@ export const es: Messages = {
     },
     backup: {
       title: 'Copia de seguridad',
-      intro: 'Descarga tu perfil y todas las cartas en un solo archivo, o carga un archivo así, p. ej. en otro ordenador. Al cargarlo se sustituye tu perfil y las cartas se añaden a las tuyas.',
+      intro: 'Descarga tu perfil, todas las cartas y tus búsquedas guardadas en un solo archivo, o carga un archivo así, p. ej. en otro ordenador. Al cargarlo se sustituye tu perfil y las cartas y búsquedas guardadas se añaden a las tuyas.',
       includeKey: 'Incluir mi clave de API en el archivo (guárdalo en privado)',
       export: 'Exportar',
       import: 'Importar…',
@@ -185,6 +186,24 @@ export const es: Messages = {
     externalAd: 'Anuncio externo',
     openAsPage: 'Abrir como página',
     collapse: 'Contraer',
+  },
+
+  saved: {
+    title: 'Búsquedas guardadas',
+    intro: (max) => `Tus búsquedas guardadas, con todos sus filtros (hasta ${max}). Haz clic en una para repetirla.`,
+    loading: 'Cargando búsquedas guardadas…',
+    empty: 'Aún no hay búsquedas guardadas. Haz una búsqueda y pulsa «Guardar búsqueda» encima de los resultados.',
+    save: 'Guardar búsqueda',
+    isSaved: 'Guardada ✓',
+    isSavedTitle: 'Guardada. Haz clic para quitarla de tus búsquedas guardadas.',
+    full: (max) => `Lista llena (${max} de ${max})`,
+    fullTitle: 'Quita una búsqueda guardada para guardar esta.',
+    remove: 'Quitar',
+    removeLabel: (label) => `Quitar la búsqueda guardada «${label}»`,
+    savedOn: (date) => `Guardada el ${date}`,
+    noFilters: 'Sin filtros',
+    idle: 'Introduce un puesto o un lugar, o usa una de tus búsquedas guardadas:',
+    list: 'Tus búsquedas guardadas',
   },
 
   tools: {

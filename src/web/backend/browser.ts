@@ -10,6 +10,7 @@ import { isLanguageChoice, MAX_LETTER_LENGTH, parseConfirmed, type LetterFile } 
 import { aiConfigFromEnv, createClaudeGenerator, type AiConfig as ClaudeConfig, type LetterGenerator } from '../../shared/letter/claude.ts';
 import { addVersion, letterFileFor, writeLetter, type NewVersion } from '../../shared/letter/service.ts';
 import { emptyProfile, parseProfile } from '../../shared/profile.ts';
+import { mergeSavedSearches, parseSavedSearches } from '../../shared/savedSearches.ts';
 import { RequestError } from '../api.ts';
 import type { KeyValueStore } from './store.ts';
 import type { Backend, KeyStatus } from './types.ts';
@@ -40,6 +41,7 @@ export interface BrowserBackendOptions {
 }
 
 const PROFILE = 'profile';
+const SEARCHES = 'searches';
 const lettersKey = (refnr: string) => `letters:${refnr}`;
 
 /** Errors as RequestErrors with the same codes the local server sends, so the website shows the same texts. */
@@ -75,6 +77,7 @@ export function createBrowserBackend(options: BrowserBackendOptions): Backend {
   };
 
   const readProfile = async () => parseProfile((await store.get(PROFILE)) ?? emptyProfile()).profile;
+  const readSearches = async () => parseSavedSearches(await store.get(SEARCHES));
   const readLetters = async (refnr: string) => {
     const raw = await store.get<LetterFile>(lettersKey(refnr));
     return raw && Array.isArray(raw.versions) ? raw : undefined;
@@ -106,6 +109,14 @@ export function createBrowserBackend(options: BrowserBackendOptions): Backend {
         return parsed.profile;
       }),
 
+    getSavedSearches: () => guard(readSearches),
+    saveSavedSearches: (searches) =>
+      guard(async () => {
+        const parsed = parseSavedSearches(searches);
+        await store.set(SEARCHES, parsed);
+        return parsed;
+      }),
+
     getLetters: (refnr) => guard(async () => letterFileFor(refnr, await readLetters(refnr))),
     generateLetter: (refnr, request) =>
       guard(async () => {
@@ -129,7 +140,7 @@ export function createBrowserBackend(options: BrowserBackendOptions): Backend {
       guard(async () => {
         const keys = await store.keys('letters:');
         const files = (await Promise.all(keys.map((k) => store.get<LetterFile>(k)))).filter((f): f is LetterFile => Boolean(f));
-        return makeBackup(await readProfile(), files, includeKey ? (keyStorage.get() ?? undefined) : undefined);
+        return makeBackup({ profile: await readProfile(), letters: files, searches: await readSearches(), apiKey: includeKey ? (keyStorage.get() ?? undefined) : undefined });
       }),
     importData: (input) =>
       guard(async () => {
@@ -139,6 +150,7 @@ export function createBrowserBackend(options: BrowserBackendOptions): Backend {
         for (const imported of backup.letters) {
           await store.set(lettersKey(imported.refnr), mergeLetterFiles(await readLetters(imported.refnr), imported));
         }
+        await store.set(SEARCHES, mergeSavedSearches(await readSearches(), backup.searches));
         return { letters: backup.letters.length };
       }),
 
