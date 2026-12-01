@@ -103,7 +103,7 @@ export function SavedSearchesPage() {
                     {date && ` · ${t.saved.savedOn(date)}`}
                   </div>
                 </div>
-                <button type="button" className="small-button" aria-label={t.saved.removeLabel(label)} onClick={() => void removeSearch(s.query)}>
+                <button type="button" className="small-button danger" aria-label={t.saved.removeLabel(label)} onClick={() => void removeSearch(s.query)}>
                   {t.saved.remove}
                 </button>
               </li>
