@@ -23,7 +23,7 @@ import { JobDetailsView } from './JobDetailsView.tsx';
 import { LETTER_ANCHOR } from './LetterPanel.tsx';
 import { useJobDetails } from './jobDetails.ts';
 import { PageTools } from './PageTools.tsx';
-import { rememberSearch } from './lastSearch.ts';
+import { readDraft, rememberDraft, rememberSearch } from './lastSearch.ts';
 import { clearResultsView, readResultsView, saveResultsView } from './resultsView.ts';
 import { appHref, navigate, onBeforeNavigate, onLinkClick } from './router.ts';
 
@@ -72,8 +72,12 @@ function hasFilters(p: SearchParams) {
 
 function SearchForm({ search, initial }: { search: string; initial: SearchParams }) {
   const t = useT();
-  const [draft, setDraft] = useState<SearchParams>(initial);
-  const [filtersOpen, setFiltersOpen] = useState(() => hasFilters(initial));
+  // Input typed but not yet searched survives a trip to another page (#103).
+  const [draft, setDraft] = useState<SearchParams>(() => {
+    const saved = readDraft(search);
+    return saved === undefined ? initial : withAppDefaults(parseSearchParams(new URLSearchParams(saved)).params);
+  });
+  const [filtersOpen, setFiltersOpen] = useState(() => hasFilters(draft));
   // A new URL (Back/Forward, a link, or our own search) resets the form to it. Not remounted, so focus stays put.
   const [shownSearch, setShownSearch] = useState(search);
   if (search !== shownSearch) {
@@ -81,6 +85,10 @@ function SearchForm({ search, initial }: { search: string; initial: SearchParams
     setDraft(initial);
     if (hasFilters(initial)) setFiltersOpen(true);
   }
+
+  useEffect(() => {
+    rememberDraft(shownSearch, toAppQuery(draft).toString());
+  }, [shownSearch, draft]);
 
   const run = (p: SearchParams) => navigate(`/?${toAppQuery({ ...p, page: 1 })}`);
   /** Text fields: wait for Enter or the Search button. */
