@@ -58,7 +58,7 @@ export const es: Messages = {
       exported: (n) => `Cartas exportadas para ${n} ${n === 1 ? 'oferta' : 'ofertas'}.`,
       imported: (n, skipped) => `Perfil y cartas importados para ${n} ${n === 1 ? 'oferta' : 'ofertas'}.${skipped ? ` Se ${skipped === 1 ? 'omitió 1 entrada dañada' : `omitieron ${skipped} entradas dañadas`}.` : ''}`,
     },
-    sections: { personal: 'Datos personales', goals: 'Qué buscas', cv: 'Currículum' },
+    sections: { personal: 'Datos personales', goals: 'Qué buscas', cv: 'Currículum', writing: 'Instrucciones para Claude' },
     fields: {
       name: 'Nombre completo',
       email: 'Correo electrónico',
@@ -71,6 +71,7 @@ export const es: Messages = {
       languages: 'Idiomas',
       notes: 'Otros datos para las cartas',
       cv: 'Currículum en texto',
+      instructions: 'Instrucciones para todas las cartas',
     },
     hints: {
       desiredRoles: 'p. ej. Desarrollador web júnior, soporte informático',
@@ -78,6 +79,7 @@ export const es: Messages = {
       languages: 'p. ej. alemán (nativo), inglés (C1)',
       notes: 'p. ej. disponible desde marzo, dispuesto a mudarme, motivo del cambio',
       cv: 'Pega aquí tu currículum como texto. Claude lo lee para redactar tus cartas.',
+      instructions: 'Cómo debe escribir Claude: tono, extensión, qué destacar. p. ej. «Breve y directo, sin frases hechas». No se usa para la plantilla.',
     },
     save: 'Guardar perfil',
     saving: 'Guardando…',
@@ -122,6 +124,9 @@ export const es: Messages = {
     sources: { template: 'Plantilla', claude: 'Claude', edit: 'Editada' },
     currentVersion: 'mostrada',
     switchConfirm: '¿Descartar los cambios sin guardar y abrir esta versión?',
+    instructions: 'Instrucciones para esta carta (opcional)',
+    instructionsPlaceholder: 'p. ej. Menciona mi carné de conducir. Menos de 300 palabras.',
+    instructionsHint: 'Solo para este empleo, y se mantienen al volver a generar. Las instrucciones para todas las cartas van en tu perfil.',
   },
 
   ats: {

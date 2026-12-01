@@ -16,6 +16,8 @@ export interface LetterVersion {
   missing?: string[];
   /** Left-out points the candidate ticked as true; Claude used them as facts for this letter. */
   confirmed?: string[];
+  /** The candidate's own instructions for this one letter (#104), carried into later regenerations. */
+  instructions?: string;
 }
 
 export interface LetterFile {
@@ -37,6 +39,14 @@ export function parseConfirmed(value: unknown): string[] | undefined | null {
   if (!Array.isArray(value) || value.length > MAX_CONFIRMED) return null;
   if (!value.every((v) => typeof v === 'string' && v.trim() && v.length <= MAX_CONFIRMED_LENGTH)) return null;
   return [...new Set((value as string[]).map((v) => v.trim()))];
+}
+export const MAX_INSTRUCTIONS_LENGTH = 1000;
+
+/** Checks the per-letter instructions from a request: undefined if absent or blank, null if invalid. Trimmed. */
+export function parseInstructions(value: unknown): string | undefined | null {
+  if (value === undefined) return undefined;
+  if (typeof value !== 'string' || value.length > MAX_INSTRUCTIONS_LENGTH) return null;
+  return value.trim() || undefined;
 }
 /** Older versions beyond this are dropped. */
 export const MAX_VERSIONS = 50;

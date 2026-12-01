@@ -27,6 +27,8 @@ Without an API key, you get a template filled from your profile. With a key from
 
 You can also put it into `.env` yourself (see `.env.example`) and restart `npm run dev`.
 
+To steer how Claude writes (tone, length, what to stress), fill in **Instructions for Claude** on the profile page for every letter, or **Instructions for this letter** above a single letter.
+
 Each letter costs about 8 cents with the default model (Claude Opus 5.5). `npm run letter:check -- --ai` tests the setup with one fictional letter. Through OpenRouter, the automatic retry on another model after a refusal isn't available.
 
 ## Online version

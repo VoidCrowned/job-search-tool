@@ -3,7 +3,7 @@ import type { ContentfulStatusCode } from 'hono/utils/http-status';
 import { createJobsucheClient, logoUrl, type JobsucheClient } from '../api/client.ts';
 import { parseSearchParams } from '../api/params.ts';
 import type { JobDetails } from '../api/types.ts';
-import { isLanguageChoice, MAX_LETTER_LENGTH, parseConfirmed, type LetterFile } from '../shared/letter.ts';
+import { isLanguageChoice, MAX_LETTER_LENGTH, parseConfirmed, parseInstructions, type LetterFile } from '../shared/letter.ts';
 import { parseProfile } from '../shared/profile.ts';
 import { addVersion, letterFileFor, writeLetter, type NewVersion } from '../shared/letter/service.ts';
 import Anthropic from '@anthropic-ai/sdk';
@@ -155,9 +155,11 @@ export function createApp(options: AppOptions = {}) {
   app.post('/api/letters/:refnr/generate', async (c) => {
     const refnr = c.req.param('refnr');
     if (!REFNR.test(refnr)) return c.json({ error: 'Invalid reference number.' }, 400);
-    const body = (await c.req.json().catch(() => ({}))) as { language?: unknown; mode?: unknown; confirmed?: unknown };
+    const body = (await c.req.json().catch(() => ({}))) as { language?: unknown; mode?: unknown; confirmed?: unknown; instructions?: unknown };
     const confirmed = parseConfirmed(body.confirmed);
     if (confirmed === null) return c.json({ error: 'Invalid confirmed points.' }, 400);
+    const instructions = parseInstructions(body.instructions);
+    if (instructions === null) return c.json({ error: 'Invalid instructions.' }, 400);
     const choice = body.language ?? 'auto';
     if (!isLanguageChoice(choice)) return c.json({ error: 'Invalid language.' }, 400);
     const { generator } = ai;
@@ -167,7 +169,7 @@ export function createApp(options: AppOptions = {}) {
 
     const [job, profile] = await Promise.all([client.getJobDetails(refnr), storage.readProfile()]);
     const file = await lettersFor(refnr, job);
-    const version = await saveVersion(file, await writeLetter({ profile, job, language: choice, mode, generator, confirmed }));
+    const version = await saveVersion(file, await writeLetter({ profile, job, language: choice, mode, generator, confirmed, instructions }));
     return c.json({ file, version });
   });
 

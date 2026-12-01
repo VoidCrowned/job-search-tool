@@ -18,6 +18,8 @@ export interface WriteRequest {
   generator?: LetterGenerator | null;
   /** Left-out points the candidate ticked as true. */
   confirmed?: string[];
+  /** The candidate's instructions for this one letter (Claude only). */
+  instructions?: string;
 }
 
 export function letterLanguage(choice: LanguageChoice, job: JobDetails): LetterLanguage {
@@ -25,11 +27,11 @@ export function letterLanguage(choice: LanguageChoice, job: JobDetails): LetterL
 }
 
 /** Writes a new letter with Claude or from the template. Errors from Claude (refusal, bad key, …) pass through. */
-export async function writeLetter({ profile, job, language: choice, mode, generator, confirmed }: WriteRequest): Promise<NewVersion> {
+export async function writeLetter({ profile, job, language: choice, mode, generator, confirmed, instructions }: WriteRequest): Promise<NewVersion> {
   const language = letterLanguage(choice, job);
   if (mode === 'template') return { source: 'template', language, text: fillTemplate(profile, job, language) };
   if (!generator) throw new Error('No AI generator configured.');
-  const result = await generator({ profile, job, language, confirmed });
+  const result = await generator({ profile, job, language, confirmed, instructions });
   return {
     source: 'claude',
     language,
@@ -37,6 +39,7 @@ export async function writeLetter({ profile, job, language: choice, mode, genera
     adKeywords: result.adKeywords,
     missing: result.missing.length ? result.missing : undefined,
     confirmed: confirmed?.length ? confirmed : undefined,
+    instructions: instructions || undefined,
   };
 }
 

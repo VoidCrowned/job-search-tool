@@ -2,10 +2,10 @@
 import { CheckIcon } from './icons.tsx';
 import { StableLabel } from './StableLabel.tsx';
 import { useEffect, useRef, useState } from 'react';
-import { PLACEHOLDER, type LanguageChoice, type LetterFile, type LetterVersion } from '../shared/letter.ts';
+import { MAX_INSTRUCTIONS_LENGTH, PLACEHOLDER, type LanguageChoice, type LetterFile, type LetterVersion } from '../shared/letter.ts';
 import { isProfileEmpty, type Profile } from '../shared/profile.ts';
 import { errorText, RequestError } from './api.ts';
-import { backend, type AiConfig } from './backend/index.ts';
+import { backend, type AiConfig, type GenerateRequest } from './backend/index.ts';
 import { AtsChecklist } from './AtsChecklist.tsx';
 import { formatDateTime } from './format.ts';
 import { useT } from './i18n/index.tsx';
@@ -44,6 +44,11 @@ function generatedSource(file: LetterFile, version: LetterVersion): LetterVersio
 /** Notes on what Claude left out. An edited version shows the notes of the generated letter it came from. */
 export function notesFor(file: LetterFile, version: LetterVersion): string[] {
   return generatedSource(file, version)?.missing ?? [];
+}
+
+/** The per-letter instructions of the letter a version came from; kept for every later regeneration. */
+function instructionsFor(file: LetterFile, version: LetterVersion | undefined): string {
+  return (version && generatedSource(file, version)?.instructions) ?? '';
 }
 
 /** Points already confirmed for the letter a version came from; kept for every later regeneration. */
@@ -110,6 +115,8 @@ function LetterEditor({ refnr, initial, profile, config }: { refnr: string; init
   const [text, setText] = useState(latest?.text ?? '');
   const [language, setLanguage] = useState<LanguageChoice>('auto');
   const [status, setStatus] = useState<Status>({ kind: 'idle' });
+  const [instructions, setInstructions] = useState(() => instructionsFor(initial, latest));
+  const [instructionsOpen, setInstructionsOpen] = useState(() => instructions !== '');
   const textRef = useRef<HTMLTextAreaElement>(null);
   const dirty = current !== undefined && text !== current.text;
   const placeholders = text.match(PLACEHOLDER)?.length ?? 0;
@@ -139,6 +146,7 @@ function LetterEditor({ refnr, initial, profile, config }: { refnr: string; init
     if (dirty && !window.confirm(t.letter.switchConfirm)) return;
     setCurrent(version);
     setText(version.text);
+    setInstructions(instructionsFor(file, version));
     setStatus({ kind: 'idle' });
   }
 
@@ -146,10 +154,12 @@ function LetterEditor({ refnr, initial, profile, config }: { refnr: string; init
     if (dirty && !window.confirm(t.letter.replaceConfirm)) return;
     setStatus({ kind: 'working', mode, regenerate });
     // Regenerate: same language as the letter on screen, plus everything confirmed so far and now ticked.
-    const body =
+    const base: GenerateRequest =
       regenerate && current
         ? { language: current.language, mode, confirmed: [...new Set([...confirmedFor(file, current), ...notes.filter((n) => ticked.has(n))])] }
         : { language, mode };
+    // The template has no use for instructions; Claude gets them with every letter, new or regenerated.
+    const body = mode === 'ai' && instructions.trim() ? { ...base, instructions: instructions.trim() } : base;
     try {
       show(await backend.generateLetter(refnr, body), { kind: 'idle' });
     } catch (err) {
@@ -235,6 +245,23 @@ function LetterEditor({ refnr, initial, profile, config }: { refnr: string; init
           {status.kind === 'working' && status.mode === 'template' ? t.letter.working : t.letter.fillTemplate}
         </button>
       </div>
+      {config.ai && (
+        <details className="letter-instructions" open={instructionsOpen} onToggle={(e) => setInstructionsOpen(e.currentTarget.open)}>
+          <summary>{t.letter.instructions}</summary>
+          <textarea
+            aria-label={t.letter.instructions}
+            aria-describedby="letter-instructions-hint"
+            value={instructions}
+            maxLength={MAX_INSTRUCTIONS_LENGTH}
+            rows={2}
+            placeholder={t.letter.instructionsPlaceholder}
+            onChange={(e) => setInstructions(e.target.value)}
+          />
+          <small id="letter-instructions-hint" className="hint">
+            {t.letter.instructionsHint}
+          </small>
+        </details>
+      )}
       {config.ai ? (
         <p className="hint">
           {t.letter.aiHint(

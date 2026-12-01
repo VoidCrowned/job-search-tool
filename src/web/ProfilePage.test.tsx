@@ -206,7 +206,7 @@ describe('profile page', () => {
     expect(screen.queryByText(/job ad/)).toBeNull();
     await screen.findByDisplayValue('Void');
     const legends = [...document.querySelectorAll('legend')].map((l) => l.textContent);
-    expect(legends).toEqual(['Claude API key', 'Personal details', 'What you are looking for', 'CV']);
+    expect(legends).toEqual(['Claude API key', 'Personal details', 'What you are looking for', 'Instructions for Claude', 'CV']);
     const save = screen.getByText('Save profile');
     expect(save.compareDocumentPosition(screen.getByLabelText('CV as text')) & Node.DOCUMENT_POSITION_PRECEDING).toBeTruthy();
   });

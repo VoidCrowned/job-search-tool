@@ -6,7 +6,7 @@ import { parseSearchParams } from '../../api/params.ts';
 import { isValidApiKey, keyHint } from '../../shared/apiKey.ts';
 import { describeError } from '../../shared/errors.ts';
 import { makeBackup, mergeLetterFiles, parseBackup } from '../../shared/backup.ts';
-import { isLanguageChoice, MAX_LETTER_LENGTH, parseConfirmed, type LetterFile } from '../../shared/letter.ts';
+import { isLanguageChoice, MAX_LETTER_LENGTH, parseConfirmed, parseInstructions, type LetterFile } from '../../shared/letter.ts';
 import { aiConfigFromEnv, createClaudeGenerator, type AiConfig as ClaudeConfig, type LetterGenerator } from '../../shared/letter/claude.ts';
 import { addVersion, letterFileFor, writeLetter, type NewVersion } from '../../shared/letter/service.ts';
 import { emptyProfile, parseProfile } from '../../shared/profile.ts';
@@ -121,11 +121,12 @@ export function createBrowserBackend(options: BrowserBackendOptions): Backend {
     generateLetter: (refnr, request) =>
       guard(async () => {
         const confirmed = parseConfirmed(request.confirmed);
-        if (confirmed === null || !isLanguageChoice(request.language)) throw new RequestError(400, 'Invalid request.');
+        const instructions = parseInstructions(request.instructions);
+        if (confirmed === null || instructions === null || !isLanguageChoice(request.language)) throw new RequestError(400, 'Invalid request.');
         const generator = ai()?.generator;
         if (request.mode === 'ai' && !generator) throw new RequestError(400, 'No API key is set.', 'AI_UNAVAILABLE');
         const [job, profile, stored] = await Promise.all([client.getJobDetails(refnr), readProfile(), readLetters(refnr)]);
-        const version = await writeLetter({ profile, job, language: request.language, mode: request.mode, generator, confirmed });
+        const version = await writeLetter({ profile, job, language: request.language, mode: request.mode, generator, confirmed, instructions });
         return saveNew(letterFileFor(refnr, stored, job), version);
       }),
     saveVersion: (refnr, { text, language }) =>

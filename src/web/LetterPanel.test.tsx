@@ -295,6 +295,33 @@ describe('letter panel', () => {
     expect(box().queryByLabelText('Willing to relocate')).toBeNull();
   });
 
+  it('sends per-letter instructions with Claude letters, and keeps them for the next one', async () => {
+    const calls: unknown[] = [];
+    add({ source: 'claude', language: 'de', text: 'First letter', instructions: 'Mention my driving licence.' });
+    fakeApi({
+      '/api/config': () => ({ ai: true, model: 'claude-opus-5-5' }),
+      '/api/profile': () => profile,
+      [`/api/letters/${ref}/generate`]: (_url, init) => {
+        const body = JSON.parse(init!.body as string) as { instructions?: string };
+        calls.push(body);
+        return add({ source: 'claude', language: 'de', text: 'Next letter', instructions: body.instructions });
+      },
+      [`/api/letters/${ref}`]: () => file,
+    });
+    render(<App />);
+    await screen.findByLabelText('Letter text');
+    const box = panel().getByLabelText('Instructions for this letter (optional)') as HTMLTextAreaElement;
+    expect(box.value).toBe('Mention my driving licence.');
+    expect(box.closest('details')?.open).toBe(true);
+    fireEvent.change(box, { target: { value: 'Keep it under 300 words.' } });
+    fireEvent.click(panel().getByText('Write with Claude'));
+    await panel().findByDisplayValue('Next letter');
+    expect(calls).toEqual([{ language: 'auto', mode: 'ai', instructions: 'Keep it under 300 words.' }]);
+    fireEvent.click(panel().getByText('Fill template'));
+    await waitFor(() => expect(calls).toHaveLength(2));
+    expect(calls[1]).toEqual({ language: 'auto', mode: 'template' });
+  });
+
   it('shows no box for a Claude letter without notes', async () => {
     add({ source: 'claude', language: 'de', text: 'Fertiger Brief' });
     letterServer();

@@ -1,7 +1,7 @@
 // One file with everything personal: profile, letters and saved searches (and, in the online version, optionally the key).
 // Used to keep a copy, or to move to another browser or computer.
 import { isValidApiKey } from './apiKey.ts';
-import { MAX_CONFIRMED, MAX_LETTER_LENGTH, MAX_VERSIONS, type LetterFile, type LetterVersion } from './letter.ts';
+import { MAX_CONFIRMED, MAX_INSTRUCTIONS_LENGTH, MAX_LETTER_LENGTH, MAX_VERSIONS, type LetterFile, type LetterVersion } from './letter.ts';
 import { parseProfile, type Profile } from './profile.ts';
 import { parseSavedSearches, type SavedSearch } from './savedSearches.ts';
 
@@ -44,6 +44,7 @@ function parseVersion(v: unknown): LetterVersion | undefined {
   if (adKeywords?.length) version.adKeywords = adKeywords;
   if (missing?.length) version.missing = missing;
   if (confirmed?.length) version.confirmed = confirmed;
+  if (typeof v.instructions === 'string' && v.instructions.trim() && v.instructions.length <= MAX_INSTRUCTIONS_LENGTH) version.instructions = v.instructions.trim();
   return version;
 }
 
