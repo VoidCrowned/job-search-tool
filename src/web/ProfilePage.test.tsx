@@ -28,6 +28,7 @@ afterEach(() => {
   cleanup();
   vi.unstubAllGlobals();
   localStorage.clear();
+  sessionStorage.clear();
 });
 
 describe('profile page', () => {
@@ -84,6 +85,29 @@ describe('profile page', () => {
     expect(screen.getByText('Job search').getAttribute('href')).toBe('/?was=Pflege&wo=Hamburg');
     fireEvent.click(screen.getByText('Job search'));
     expect(window.location.pathname + window.location.search).toBe('/?was=Pflege&wo=Hamburg');
+  });
+
+  it('keeps search input that was typed but not searched yet (#103)', async () => {
+    window.history.replaceState(null, '', '/?was=Pflege');
+    render(<App />);
+    fireEvent.change(screen.getByLabelText('What'), { target: { value: 'Pflegefachkraft' } });
+    fireEvent.change(screen.getByLabelText('Where'), { target: { value: 'Hamburg' } });
+    fireEvent.click(screen.getByText('Profile'));
+    expect(window.location.pathname).toBe('/profile');
+    fireEvent.click(screen.getByText('Job search'));
+    expect(window.location.pathname + window.location.search).toBe('/?was=Pflege');
+    expect((screen.getByLabelText('What') as HTMLInputElement).value).toBe('Pflegefachkraft');
+    expect((screen.getByLabelText('Where') as HTMLInputElement).value).toBe('Hamburg');
+  });
+
+  it('a different search shows its own terms, not the typed input of the last one', async () => {
+    window.history.replaceState(null, '', '/?was=Pflege');
+    render(<App />);
+    fireEvent.change(screen.getByLabelText('What'), { target: { value: 'Pflegefachkraft' } });
+    cleanup();
+    window.history.replaceState(null, '', '/?was=Koch');
+    render(<App />);
+    expect((screen.getByLabelText('What') as HTMLInputElement).value).toBe('Koch');
   });
 
   it('the example profile is valid and complete', () => {
