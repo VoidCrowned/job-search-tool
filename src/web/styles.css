@@ -359,3 +359,13 @@ button.button { font: inherit; cursor: pointer; color: var(--text); }
 @media (prefers-reduced-motion: reduce) { .skeleton-line, .skeleton-block { animation: none; } }
 
 .copied-label { display: inline-flex; align-items: center; gap: var(--space-1); color: var(--accent); font-weight: 600; }
+
+/* Per-letter instructions for Claude (#104) */
+.letter-instructions { margin-top: var(--space-3); }
+.letter-instructions summary { cursor: pointer; color: var(--muted); font-size: var(--text-sm); }
+.letter-instructions[open] summary { margin-bottom: var(--space-2); }
+.letter-instructions textarea {
+  display: block; width: 100%; box-sizing: border-box; font: inherit;
+  padding: var(--space-2); border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--text);
+}
+.letter-instructions .hint { display: block; margin-top: var(--space-1); font-size: var(--text-sm); }

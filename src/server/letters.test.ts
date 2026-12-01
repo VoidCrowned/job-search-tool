@@ -113,6 +113,14 @@ describe('letters API with Claude', () => {
     expect(generator).toHaveBeenCalledWith(expect.objectContaining({ confirmed: ['Umzug nach Berlin', 'Führerschein'] }));
   });
 
+  it('passes per-letter instructions to Claude and stores them on the version', async () => {
+    const generator = vi.fn(async () => ({ letter: 'Claude letter', adKeywords: [], missing: [] }));
+    const { version } = (await (await postAi(generator, { mode: 'ai', instructions: '  Mention my driving licence. ' })).json()) as { version: LetterVersion };
+    expect(version.instructions).toBe('Mention my driving licence.');
+    expect(generator).toHaveBeenCalledWith(expect.objectContaining({ instructions: 'Mention my driving licence.' }));
+    for (const instructions of [42, 'x'.repeat(1001)]) expect((await postAi(generator, { mode: 'ai', instructions })).status).toBe(400);
+  });
+
   it('rejects invalid confirmed points', async () => {
     const generator = vi.fn();
     for (const confirmed of ['x', [1], [''], ['x'.repeat(301)], Array.from({ length: 21 }, (_, i) => `p${i}`)]) {

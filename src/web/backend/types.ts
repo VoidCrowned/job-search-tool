@@ -23,6 +23,8 @@ export interface GenerateRequest {
   mode: 'ai' | 'template';
   /** Left-out points the candidate ticked as true. */
   confirmed?: string[];
+  /** The candidate's own instructions for this letter (Claude only). */
+  instructions?: string;
 }
 
 export interface LetterResult {

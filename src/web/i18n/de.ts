@@ -58,7 +58,7 @@ export const de: Messages = {
       exported: (n) => `Anschreiben für ${n} ${n === 1 ? 'Stelle' : 'Stellen'} exportiert.`,
       imported: (n, skipped) => `Profil und Anschreiben für ${n} ${n === 1 ? 'Stelle' : 'Stellen'} importiert.${skipped ? ` ${skipped} beschädigte ${skipped === 1 ? 'Eintrag wurde' : 'Einträge wurden'} übersprungen.` : ''}`,
     },
-    sections: { personal: 'Persönliche Daten', goals: 'Was du suchst', cv: 'Lebenslauf' },
+    sections: { personal: 'Persönliche Daten', goals: 'Was du suchst', cv: 'Lebenslauf', writing: 'Anweisungen für Claude' },
     fields: {
       name: 'Vollständiger Name',
       email: 'E-Mail',
@@ -71,6 +71,7 @@ export const de: Messages = {
       languages: 'Sprachen',
       notes: 'Sonstiges für Anschreiben',
       cv: 'Lebenslauf als Text',
+      instructions: 'Anweisungen für alle Anschreiben',
     },
     hints: {
       desiredRoles: 'z. B. Junior-Webentwickler, IT-Support',
@@ -78,6 +79,7 @@ export const de: Messages = {
       languages: 'z. B. Deutsch (Muttersprache), Englisch (C1)',
       notes: 'z. B. verfügbar ab März, umzugsbereit, Grund für den Wechsel',
       cv: 'Füge hier deinen Lebenslauf als reinen Text ein. Claude liest ihn, um deine Anschreiben zu verfassen.',
+      instructions: 'Wie Claude schreiben soll: Ton, Länge, was betont werden soll. z. B. „Kurz und direkt, keine Floskeln.“ Wird für die Vorlage nicht genutzt.',
     },
     save: 'Profil speichern',
     saving: 'Wird gespeichert…',
@@ -122,6 +124,9 @@ export const de: Messages = {
     sources: { template: 'Vorlage', claude: 'Claude', edit: 'Bearbeitet' },
     currentVersion: 'angezeigt',
     switchConfirm: 'Ungespeicherte Änderungen verwerfen und diese Version öffnen?',
+    instructions: 'Anweisungen für dieses Anschreiben (optional)',
+    instructionsPlaceholder: 'z. B. Meinen Führerschein erwähnen. Unter 300 Wörtern bleiben.',
+    instructionsHint: 'Nur für diese Stelle, und bleibt fürs Neuschreiben erhalten. Anweisungen für alle Anschreiben gehören in dein Profil.',
   },
 
   ats: {

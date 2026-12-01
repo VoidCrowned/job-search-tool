@@ -60,7 +60,7 @@ export const en = {
       exported: (n: number) => `Exported letters for ${n} job${n === 1 ? '' : 's'}.`,
       imported: (n: number, skipped: number) => `Imported your profile and letters for ${n} job${n === 1 ? '' : 's'}.${skipped ? ` ${skipped} broken entr${skipped === 1 ? 'y was' : 'ies were'} skipped.` : ''}`,
     },
-    sections: { personal: 'Personal details', goals: 'What you are looking for', cv: 'CV' },
+    sections: { personal: 'Personal details', goals: 'What you are looking for', cv: 'CV', writing: 'Instructions for Claude' },
     fields: {
       name: 'Full name',
       email: 'Email',
@@ -73,6 +73,7 @@ export const en = {
       languages: 'Languages',
       notes: 'Anything else for letters',
       cv: 'CV as text',
+      instructions: 'Instructions for every letter',
     } as Record<string, string>,
     hints: {
       desiredRoles: 'e.g. Junior web developer, IT support',
@@ -80,6 +81,7 @@ export const en = {
       languages: 'e.g. German (native), English (C1)',
       notes: 'e.g. available from March, open to relocation, why you are changing jobs',
       cv: 'Paste your CV here as plain text. Claude reads it to write your letters.',
+      instructions: 'How Claude should write: tone, length, what to stress. e.g. “Short and direct, no stock phrases.” Not used for the template.',
     } as Record<string, string>,
     save: 'Save profile',
     saving: 'Saving…',
@@ -124,6 +126,9 @@ export const en = {
     sources: { template: 'Template', claude: 'Claude', edit: 'Edited' } as Record<string, string>,
     currentVersion: 'shown',
     switchConfirm: 'Discard your unsaved changes and open this version?',
+    instructions: 'Instructions for this letter (optional)',
+    instructionsPlaceholder: 'e.g. Mention my driving licence. Keep it under 300 words.',
+    instructionsHint: 'Only for this job, and kept for “Regenerate”. Instructions for every letter go in your profile.',
   },
 
   ats: {

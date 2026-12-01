@@ -9,9 +9,10 @@ import { StableLabel } from './StableLabel.tsx';
 import { useT } from './i18n/index.tsx';
 import { reloadSavedSearches } from './savedSearchStore.ts';
 
-const SECTIONS: { key: 'personal' | 'goals' | 'cv'; fields: ProfileField[] }[] = [
+const SECTIONS: { key: 'personal' | 'goals' | 'writing' | 'cv'; fields: ProfileField[] }[] = [
   { key: 'personal', fields: ['name', 'email', 'phone', 'street', 'postcode', 'city'] },
   { key: 'goals', fields: ['desiredRoles', 'skills', 'languages', 'notes'] },
+  { key: 'writing', fields: ['instructions'] },
   { key: 'cv', fields: ['cv'] },
 ];
 

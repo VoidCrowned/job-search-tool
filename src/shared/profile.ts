@@ -12,13 +12,17 @@ export const PROFILE_FIELDS = [
   'languages',
   'notes',
   'cv',
+  'instructions',
 ] as const;
 
 export type ProfileField = (typeof PROFILE_FIELDS)[number];
 export type Profile = Record<ProfileField, string>;
 
 /** Long free-text fields; the rest are single lines. */
-export const MULTILINE_FIELDS: readonly ProfileField[] = ['desiredRoles', 'skills', 'languages', 'notes', 'cv'];
+export const MULTILINE_FIELDS: readonly ProfileField[] = ['desiredRoles', 'skills', 'languages', 'notes', 'cv', 'instructions'];
+
+/** Not facts about the candidate but how Claude should write (#104); kept out of the profile block of the prompt. */
+export const INSTRUCTION_FIELDS: readonly ProfileField[] = ['instructions'];
 
 export const MAX_LENGTH: Record<ProfileField, number> = {
   name: 200,
@@ -32,6 +36,7 @@ export const MAX_LENGTH: Record<ProfileField, number> = {
   languages: 1_000,
   notes: 5_000,
   cv: 50_000,
+  instructions: 2_000,
 };
 
 export function emptyProfile(): Profile {
