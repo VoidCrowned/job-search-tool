@@ -131,7 +131,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: non
 .caret { color: var(--muted); font-size: var(--text-xs); }
 .lang-select { position: relative; }
 .lang-list {
-  position: absolute; right: 0; top: calc(100% + 4px); z-index: 20; min-width: 100%;
+  position: absolute; inset-inline-end: 0; top: calc(100% + 4px); z-index: 20; min-width: 100%;
   list-style: none; margin: 0; padding: var(--space-1);
   background: var(--surface); border: 1px solid var(--border); border-radius: 6px;
   box-shadow: 0 6px 20px rgb(0 0 0 / 0.18);
@@ -139,6 +139,9 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: non
 .lang-list li { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-2) var(--space-3); border-radius: 4px; cursor: pointer; white-space: nowrap; }
 .lang-list li.active { background: var(--accent); color: var(--on-accent); }
 .lang-list li[aria-selected='true'] { font-weight: 600; }
+.lang-list .machine-note { margin-inline-start: auto; padding-inline-start: var(--space-3); font-size: var(--text-xs); color: var(--muted); font-weight: 400; }
+.lang-list li.active .machine-note { color: inherit; }
+.lang-badge { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 14px; background: var(--badge); color: var(--badge-text); font-size: 8px; font-weight: 700; letter-spacing: 0.02em; line-height: 1; }
 .theme-switch { display: inline-flex; height: 2.25rem; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); padding: 2px; gap: 2px; }
 .theme-switch button { display: flex; align-items: center; justify-content: center; width: 2rem; border: 0; border-radius: 4px; background: none; color: var(--muted); cursor: pointer; }
 .theme-switch button { transition: background-color 0.15s, color 0.15s; }
@@ -160,6 +163,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: non
 .nav-link[aria-current='page'] { color: var(--strong); font-weight: 700; border-bottom-color: var(--accent); }
 .nav-separator { color: var(--border); }
 .site-footer { margin-top: var(--space-7); font-size: var(--text-sm); color: var(--muted); }
+.machine-notice { margin: var(--space-2) 0 0; }
 .about-page { max-width: 46rem; }
 .about-page h1 { font-size: var(--text-2xl); margin: 0 0 var(--space-4); }
 .about-page h2 { font-size: var(--text-lg); margin: var(--space-5) 0 var(--space-2); }
@@ -240,11 +244,12 @@ label.check { display: inline-flex; gap: var(--space-2); align-items: center; fo
 .start .hint { margin: 0 0 var(--space-3); }
 .examples { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
 .saved-chip { display: inline-flex; }
-.saved-chip .button { border-radius: 6px 0 0 6px; }
+.saved-chip .button { border-start-end-radius: 0; border-end-end-radius: 0; }
 .chip-remove {
   padding: 0 var(--space-3);
-  border-left: 0;
-  border-radius: 0 6px 6px 0;
+  border-inline-start: 0;
+  border-start-start-radius: 0; border-end-start-radius: 0;
+  border-start-end-radius: 6px; border-end-end-radius: 6px;
 }
 
 /* Saved searches page */
@@ -262,7 +267,7 @@ label.check { display: inline-flex; gap: var(--space-2); align-items: center; fo
 .count { color: var(--muted); margin: 0; }
 .count-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-2) var(--space-4); margin: 0 0 var(--space-3); }
 .count-row .hint { margin: 0; }
-.save-search { display: inline-flex; align-items: center; gap: var(--space-3); margin-left: auto; font-size: var(--text-sm); }
+.save-search { display: inline-flex; align-items: center; gap: var(--space-3); margin-inline-start: auto; font-size: var(--text-sm); }
 .small-button { padding: var(--space-1) var(--space-3); border-radius: 6px; font-size: var(--text-sm); }
 button.primary.small { padding: var(--space-1) var(--space-3); font-size: var(--text-sm); }
 
@@ -331,7 +336,7 @@ button, .button { font-weight: 600; }
 .link-button { background: none; border: 0; padding: 0; color: var(--link); cursor: pointer; text-decoration: underline; }
 
 /* Floating page tools */
-.page-tools { position: fixed; right: 1.25rem; bottom: 1.25rem; display: flex; flex-direction: column; align-items: flex-end; gap: var(--space-2); z-index: 10; }
+.page-tools { position: fixed; inset-inline-end: 1.25rem; bottom: 1.25rem; display: flex; flex-direction: column; align-items: flex-end; gap: var(--space-2); z-index: 10; }
 .page-tools button {
   padding: var(--space-2) var(--space-4);
   border-radius: 6px;
@@ -354,18 +359,18 @@ button, .button { font-weight: 600; }
 .profile-field { display: flex; flex-direction: column; gap: var(--space-1); }
 .profile-field label { font-size: var(--text-sm); color: var(--muted); }
 .profile-field.field-desiredRoles, .profile-field.field-skills, .profile-field.field-notes, .profile-field.field-cv, .profile-field.field-instructions { grid-column: 1 / -1; }
-/* API key: explanation on the left with room to breathe, entry on the right. */
+/* API key: explanation first with room to breathe, entry at the end (right, or left in right-to-left languages). */
 .key-section { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--space-4) var(--space-7); }
 .key-info { flex: 1 1 22rem; }
 .key-info p { margin: 0 0 var(--space-2); }
-.key-entry { flex: 0 1 20rem; margin-left: auto; display: flex; flex-direction: column; gap: var(--space-2); }
+.key-entry { flex: 0 1 20rem; margin-inline-start: auto; display: flex; flex-direction: column; gap: var(--space-2); }
 .key-actions { display: flex; gap: var(--space-3); flex-wrap: wrap; }
 .backup-section { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); }
 .backup-section .section-title { font-size: var(--text-md); margin: 0; }
 .backup-section p { margin: 0; }
 .secret-input { position: relative; display: flex; }
-.secret-input input { flex: 1; padding-right: var(--space-7); }
-.secret-input .reveal { position: absolute; right: 0.25rem; top: 50%; transform: translateY(-50%); display: flex; padding: var(--space-1); border: 0; border-radius: 4px; background: none; color: var(--muted); cursor: pointer; }
+.secret-input input { flex: 1; padding-inline-end: var(--space-7); }
+.secret-input .reveal { position: absolute; inset-inline-end: 0.25rem; top: 50%; transform: translateY(-50%); display: flex; padding: var(--space-1); border: 0; border-radius: 4px; background: none; color: var(--muted); cursor: pointer; }
 .secret-input .reveal:hover, .secret-input .reveal[aria-pressed='true'] { color: var(--accent); }
 /* Labels that switch text but keep the button's size (see StableLabel). */
 button:disabled { cursor: default; }
@@ -382,8 +387,8 @@ button.primary:disabled { opacity: 0.5; cursor: default; }
 .notice { background: var(--notice); border: 1px solid var(--notice-border); color: var(--strong); border-radius: 6px; padding: var(--space-2) var(--space-3); margin: var(--space-3) 0 0; }
 .notice p { margin: 0; }
 .notice p + p, .notice p + ul { margin-top: var(--space-2); }
-.notice ul { margin: var(--space-1) 0 0; padding-left: var(--space-5); }
-.notice ul.note-checks { list-style: none; padding-left: 0; }
+.notice ul { margin: var(--space-1) 0 0; padding-inline-start: var(--space-5); }
+.notice ul.note-checks { list-style: none; padding-inline-start: 0; }
 .notice ul.note-checks .check { display: flex; gap: var(--space-2); align-items: flex-start; }
 .notice ul.note-checks input { margin-top: var(--space-1); }
 .notice ul + .button { margin-top: var(--space-2); }
@@ -391,7 +396,7 @@ button.primary:disabled { opacity: 0.5; cursor: default; }
 .letter-history { margin-top: var(--space-4); }
 .letter-history summary { cursor: pointer; color: var(--muted); }
 .letter-history ol { list-style: none; padding: 0; margin: var(--space-2) 0 0; display: grid; gap: var(--space-2); }
-.letter-history li { border-left: 3px solid var(--accent); padding-left: var(--space-2); }
+.letter-history li { border-inline-start: 3px solid var(--accent); padding-inline-start: var(--space-2); }
 .letter-history button[aria-current='true'] { font-weight: 600; }
 .version-preview { display: block; color: var(--muted); font-size: var(--text-sm); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
@@ -427,3 +432,15 @@ button.primary:disabled { opacity: 0.5; cursor: default; }
   padding: var(--space-2); border: 1px solid var(--border); border-radius: 6px; background: var(--surface-inset); color: var(--strong);
 }
 .letter-instructions .hint { display: block; margin-top: var(--space-1); font-size: var(--text-sm); }
+
+/*
+ * Right-to-left languages (Arabic): job ads, names, letters and typed text are mostly German or English, so each
+ * paragraph takes its direction from its own text instead of the page's.
+ */
+[dir='rtl'] :is(.job-title, .company, .facts dd, .saved-title, input, textarea, .version-preview) {
+  unicode-bidi: plaintext;
+}
+/* Job ads and letters are German or English: always laid out left to right. */
+[dir='rtl'] :is(.description, .letter-text) { direction: ltr; text-align: left; }
+/* Short single lines still line up with the rest of the page (right), only long texts start on the left. */
+[dir='rtl'] :is(.company, .facts dd, .saved-title, .version-preview) { text-align: right; }

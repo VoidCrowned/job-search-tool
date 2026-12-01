@@ -38,7 +38,7 @@
 - [x] Deploy the online version (#76)
 
 ## Later
-- [ ] More display languages (#18)
+- [x] More display languages: Turkish, Polish, Ukrainian, Russian, Arabic (machine-translated) (#18)
 - [x] Save searches and show them on the start page (#107)
 - [x] Own instructions for Claude, per profile and per letter (#110)
 - [x] Colour theme from my terminal colours, clearer buttons (#114)

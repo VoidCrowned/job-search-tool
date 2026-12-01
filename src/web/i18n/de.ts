@@ -15,6 +15,8 @@ export const de: Messages = {
     dataSource: 'Daten:',
     staysInBrowser: 'Schlüssel, Profil und Anschreiben bleiben in diesem Browser.',
     privacy: 'Datenschutz',
+    machineTranslated: 'maschinell übersetzt',
+    machineNotice: 'Diese Übersetzung wurde maschinell erstellt und nicht von Muttersprachlern geprüft.',
     pageTitle: (what) => (what ? `${what} · Jobsuche` : 'Jobsuche'),
   },
 

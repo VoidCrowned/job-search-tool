@@ -1,4 +1,4 @@
-import { I18nProvider, LanguageSelect, useT } from './i18n/index.tsx';
+import { I18nProvider, LanguageSelect, MACHINE_TRANSLATED, useI18n, useT } from './i18n/index.tsx';
 import { JobPage } from './JobPage.tsx';
 import { ProfilePage } from './ProfilePage.tsx';
 import { AboutPage } from './AboutPage.tsx';
@@ -48,7 +48,7 @@ function openSearchFresh(e: React.MouseEvent<HTMLAnchorElement>) {
 }
 
 function Shell() {
-  const t = useT();
+  const { t, lang } = useI18n();
   const location = useLocation();
   const onProfile = location.pathname === '/profile';
   const onSaved = location.pathname === '/saved';
@@ -95,6 +95,7 @@ function Shell() {
             </a>
           </>
         )}
+        {MACHINE_TRANSLATED.has(lang) && <p className="machine-notice">{t.app.machineNotice}</p>}
       </footer>
     </div>
   );

@@ -1,13 +1,23 @@
 // Display language: provider, hook and language detection.
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
-import { FlagDE, FlagES, FlagGB } from '../icons.tsx';
+import { FlagDE, FlagES, FlagGB, FlagPL, FlagTR, FlagUA, LanguageBadge } from '../icons.tsx';
 import { de } from './de.ts';
 import { en, type Messages } from './en.ts';
 import { es } from './es.ts';
+import { tr } from './tr.ts';
+import { pl } from './pl.ts';
+import { uk } from './uk.ts';
+import { ru } from './ru.ts';
+import { ar } from './ar.ts';
 
-export const LANGUAGES = { en, de, es } satisfies Record<string, Messages>;
+export const LANGUAGES = { en, de, es, tr, pl, uk, ru, ar } satisfies Record<string, Messages>;
 export type Lang = keyof typeof LANGUAGES;
 export type { Messages };
+
+/** Translated by machine and not checked by a native speaker; marked as such in the language list (#18). */
+export const MACHINE_TRANSLATED: ReadonlySet<Lang> = new Set<Lang>(['tr', 'pl', 'uk', 'ru', 'ar']);
+/** Written right to left. */
+export const RTL: ReadonlySet<Lang> = new Set<Lang>(['ar']);
 
 const STORAGE_KEY = 'jobsuche:lang';
 
@@ -43,6 +53,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     document.documentElement.lang = lang;
+    document.documentElement.dir = RTL.has(lang) ? 'rtl' : 'ltr';
   }, [lang]);
 
   const setLang = (next: Lang) => {
@@ -66,8 +77,18 @@ export function useT(): Messages {
   return useContext(I18nContext).t;
 }
 
-const FLAGS: Record<Lang, () => ReactNode> = { de: FlagDE, en: FlagGB, es: FlagES };
-const ORDER: Lang[] = ['de', 'en', 'es'];
+const FLAGS: Record<Lang, () => ReactNode> = {
+  de: FlagDE,
+  en: FlagGB,
+  es: FlagES,
+  tr: FlagTR,
+  pl: FlagPL,
+  uk: FlagUA,
+  ru: () => <LanguageBadge code="ru" />,
+  ar: () => <LanguageBadge code="ar" />,
+};
+/** Checked translations first, then the machine-translated ones. */
+const ORDER: Lang[] = ['de', 'en', 'es', 'tr', 'pl', 'uk', 'ru', 'ar'];
 
 /**
  * Language switch: a button with flag and name that opens a short list. A native <select> can't show images
@@ -164,6 +185,11 @@ export function LanguageSelect() {
               >
                 <OptionFlag />
                 <span>{LANGUAGES[code].langName}</span>
+                {MACHINE_TRANSLATED.has(code) && (
+                  <span className="machine-note" lang={lang}>
+                    {t.app.machineTranslated}
+                  </span>
+                )}
               </li>
             );
           })}

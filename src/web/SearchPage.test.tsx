@@ -178,9 +178,19 @@ describe('search page', () => {
     expect(button.querySelector('svg.flag')).toBeTruthy();
     fireEvent.keyDown(button, { key: 'ArrowDown' });
     const list = screen.getByRole('listbox', { name: 'Language' });
-    expect(within(list).getAllByRole('option').map((o) => o.textContent)).toEqual(['Deutsch', 'English', 'Español']);
+    // Checked translations first; the machine-translated ones say so (in the current language).
+    expect(within(list).getAllByRole('option').map((o) => o.textContent)).toEqual([
+      'Deutsch',
+      'English',
+      'Español',
+      'Türkçemachine-translated',
+      'Polskimachine-translated',
+      'Українськаmachine-translated',
+      'RUРусскийmachine-translated',
+      'ARالعربيةmachine-translated',
+    ]);
     expect(within(list).getByRole('option', { name: 'English' }).getAttribute('aria-selected')).toBe('true');
-    expect(within(list).getAllByRole('option').every((o) => o.querySelector('svg.flag'))).toBe(true);
+    expect(within(list).getAllByRole('option').every((o) => o.querySelector('.flag'))).toBe(true);
     fireEvent.keyDown(list, { key: 'ArrowDown' });
     fireEvent.keyDown(list, { key: 'Enter' });
     expect(screen.getByRole('button', { name: 'Idioma: Español' })).toBeTruthy();
@@ -191,6 +201,23 @@ describe('search page', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Idioma: Español' }));
     fireEvent.mouseDown(document.body);
     expect(screen.queryByRole('listbox')).toBeNull();
+  });
+
+  it('Arabic switches the page to right to left, and machine translations say so in the footer', () => {
+    mockFetch(searchFixture);
+    render(<App />);
+    expect(document.documentElement.dir).toBe('ltr');
+    expect(document.querySelector('.machine-notice')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Language: English' }));
+    fireEvent.click(within(screen.getByRole('listbox')).getByText('العربية'));
+    expect(document.documentElement.dir).toBe('rtl');
+    expect(document.documentElement.lang).toBe('ar');
+    expect(screen.getByRole('button', { name: 'اللغة: العربية' })).toBeTruthy();
+    expect(document.querySelector('.machine-notice')?.textContent).toBe('هذه الترجمة آلية ولم يراجعها متحدث أصلي باللغة.');
+    fireEvent.click(screen.getByRole('button', { name: 'اللغة: العربية' }));
+    fireEvent.click(within(screen.getByRole('listbox')).getByText('Polski'));
+    expect(document.documentElement.dir).toBe('ltr');
+    expect(document.querySelector('.machine-notice')?.textContent).toMatch(/maszynowo/);
   });
 
   it('starts in the saved language', async () => {
