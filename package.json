@@ -15,7 +15,8 @@
     "letter:check": "tsx scripts/letter-check.ts",
     "relay:dev": "tsx scripts/relay-dev.ts",
     "relay:check": "tsx scripts/relay-check.ts",
-    "cors:check": "tsx scripts/cors-check.ts"
+    "cors:check": "tsx scripts/cors-check.ts",
+    "a11y:check": "tsx scripts/a11y-check.ts"
   },
   "repository": {
     "type": "git",
@@ -44,6 +45,7 @@
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.0",
+    "axe-core": "^4.14.1",
     "concurrently": "^10.0.7",
     "eslint": "^10.15.0",
     "eslint-plugin-react-hooks": "^7.1.1",
