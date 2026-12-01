@@ -121,7 +121,7 @@ function KeySettings() {
               <StableLabel labels={[t.profile.key.save, t.profile.key.isSetButton]} show={typed || !status?.set ? 0 : 1} />
             </button>
             {status?.set && (
-              <button type="button" className="button" onClick={remove} disabled={state.kind === 'working'}>
+              <button type="button" className="button danger" onClick={remove} disabled={state.kind === 'working'}>
                 {t.profile.key.remove}
               </button>
             )}
