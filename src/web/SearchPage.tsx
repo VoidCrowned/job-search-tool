@@ -98,7 +98,7 @@ function StartPage() {
       <ul className="examples" aria-label={t.search.examples}>
         {EXAMPLES.map((ex) => (
           <li key={ex.was}>
-            <a className="button" href={appHref(`/?${new URLSearchParams(ex)}`)} onClick={onLinkClick}>
+            <a className="button" data-icon="⌕" href={appHref(`/?${new URLSearchParams(ex)}`)} onClick={onLinkClick}>
               {ex.was}, {ex.wo}
             </a>
           </li>
@@ -182,7 +182,7 @@ function SearchForm({ search, initial }: { search: string; initial: SearchParams
             ))}
           </select>
         </label>
-        <button type="submit" className="primary">
+        <button type="submit" className="primary" data-icon="⌕">
           {t.search.submit}
         </button>
       </div>

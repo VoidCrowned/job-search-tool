@@ -28,7 +28,7 @@ export function PageTools({ expandedCount, onCollapseAll }: { expandedCount: num
   return (
     <div className="page-tools">
       {expandedCount > 0 && (
-        <button type="button" onClick={onCollapseAll}>
+        <button type="button" data-icon="▴" onClick={onCollapseAll}>
           {t.tools.collapseAll(expandedCount)}
         </button>
       )}

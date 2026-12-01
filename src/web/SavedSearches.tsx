@@ -38,7 +38,8 @@ export function SaveSearchButton({ query }: { query: string }) {
       {error && <span className="error">{errorText(error, t)}</span>}
       <button
         type="button"
-        className={saved ? 'small-button active' : 'small-button'}
+        className="primary small"
+        data-icon={saved || full ? '★' : '☆'}
         disabled={!searches || full}
         aria-pressed={saved}
         title={saved ? t.saved.isSavedTitle : full ? t.saved.fullTitle : undefined}
@@ -59,7 +60,7 @@ export function SavedSearchButtons({ searches }: { searches: SavedSearch[] }) {
         const label = searchLabel(s.query);
         return (
           <li key={s.query} className="saved-chip">
-            <a className="button" href={searchHref(s)} onClick={onLinkClick} title={describeFilters(s.query, t)}>
+            <a className="button" data-icon="⌕" href={searchHref(s)} onClick={onLinkClick} title={describeFilters(s.query, t)}>
               {label}
             </a>
             <button type="button" className="chip-remove" aria-label={t.saved.removeLabel(label)} title={t.saved.removeLabel(label)} onClick={() => void removeSearch(s.query)}>
@@ -103,7 +104,7 @@ export function SavedSearchesPage() {
                     {date && ` · ${t.saved.savedOn(date)}`}
                   </div>
                 </div>
-                <button type="button" className="small-button danger" aria-label={t.saved.removeLabel(label)} onClick={() => void removeSearch(s.query)}>
+                <button type="button" className="small-button danger" data-icon="✕" aria-label={t.saved.removeLabel(label)} onClick={() => void removeSearch(s.query)}>
                   {t.saved.remove}
                 </button>
               </li>
