@@ -116,7 +116,8 @@ function LetterEditor({ refnr, initial, profile, config }: { refnr: string; init
   const [language, setLanguage] = useState<LanguageChoice>('auto');
   const [status, setStatus] = useState<Status>({ kind: 'idle' });
   const [instructions, setInstructions] = useState(() => instructionsFor(initial, latest));
-  const [instructionsOpen, setInstructionsOpen] = useState(() => instructions !== '');
+  // Open by default: it is small, and easy to miss when closed.
+  const [instructionsOpen, setInstructionsOpen] = useState(true);
   const textRef = useRef<HTMLTextAreaElement>(null);
   const dirty = current !== undefined && text !== current.text;
   const placeholders = text.match(PLACEHOLDER)?.length ?? 0;

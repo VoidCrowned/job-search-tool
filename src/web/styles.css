@@ -290,7 +290,7 @@ label.check { display: inline-flex; gap: var(--space-2); align-items: center; fo
 .profile-section legend { font-weight: 600; color: var(--text); font-size: var(--text-md); padding: 0 var(--space-1); width: auto; }
 .profile-field { display: flex; flex-direction: column; gap: var(--space-1); }
 .profile-field label { font-size: var(--text-sm); color: var(--muted); }
-.profile-field.field-desiredRoles, .profile-field.field-skills, .profile-field.field-notes, .profile-field.field-cv { grid-column: 1 / -1; }
+.profile-field.field-desiredRoles, .profile-field.field-skills, .profile-field.field-notes, .profile-field.field-cv, .profile-field.field-instructions { grid-column: 1 / -1; }
 /* API key: explanation on the left with room to breathe, entry on the right. */
 .key-section { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--space-4) var(--space-7); }
 .key-info { flex: 1 1 22rem; }

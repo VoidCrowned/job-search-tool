@@ -22,6 +22,13 @@ function api() {
 const puts = (fetch: ReturnType<typeof api>) =>
   fetch.mock.calls.filter(([url, init]) => url === '/api/searches' && init?.method === 'PUT').map(([, init]) => JSON.parse(init!.body as string) as SavedSearch[]);
 
+/** The Save button once the saved list has loaded (it is disabled until then). */
+async function saveButton() {
+  const button = (await screen.findByRole('button', { name: 'Save search' })) as HTMLButtonElement;
+  await waitFor(() => expect(button.disabled).toBe(false));
+  return button;
+}
+
 beforeEach(() => {
   stored = [];
   fail = false;
@@ -39,7 +46,7 @@ describe('saved searches', () => {
     window.history.replaceState(null, '', '/?was=Pflege&wo=Hamburg&umkreis=50&arbeitszeit=tz&page=2');
     const fetch = api();
     render(<App />);
-    const button = await screen.findByRole('button', { name: 'Save search' });
+    const button = await saveButton();
     fireEvent.click(button);
     await waitFor(() => expect(button.textContent).toBe('Saved ✓'));
     expect(button.getAttribute('aria-pressed')).toBe('true');
@@ -99,9 +106,9 @@ describe('saved searches', () => {
     window.history.replaceState(null, '', '/?was=Pflege');
     api();
     render(<App />);
-    const button = await screen.findByRole('button', { name: 'Save search' });
+    const button = await saveButton();
     fireEvent.click(button);
-    expect(await screen.findByText(/500|went wrong|error/i)).toBeTruthy();
+    expect(await screen.findByText('Something went wrong (500).')).toBeTruthy();
     expect(button.textContent).toBe('Save search');
   });
 });
