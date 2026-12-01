@@ -1,3 +1,4 @@
+import { ApplyIcon, OpenPageIcon, SearchIcon } from './ButtonIcons.tsx';
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent, type MouseEvent } from 'react';
 import {
   ANGEBOTSART,
@@ -98,7 +99,8 @@ function StartPage() {
       <ul className="examples" aria-label={t.search.examples}>
         {EXAMPLES.map((ex) => (
           <li key={ex.was}>
-            <a className="button" data-icon="⌕" href={appHref(`/?${new URLSearchParams(ex)}`)} onClick={onLinkClick}>
+            <a className="button" href={appHref(`/?${new URLSearchParams(ex)}`)} onClick={onLinkClick}>
+              <SearchIcon />
               {ex.was}, {ex.wo}
             </a>
           </li>
@@ -182,7 +184,8 @@ function SearchForm({ search, initial }: { search: string; initial: SearchParams
             ))}
           </select>
         </label>
-        <button type="submit" className="primary" data-icon="⌕">
+        <button type="submit" className="primary">
+          <SearchIcon />
           {t.search.submit}
         </button>
       </div>
@@ -366,6 +369,13 @@ function Results({ query, data, params }: { query: string; data: SearchResponse;
   );
 }
 
+/** A plain left click on a card's text: not on a link, button or form field, and not the end of a text selection. */
+function isPlainClick(e: MouseEvent<HTMLElement>): boolean {
+  if (e.button !== 0 || e.defaultPrevented) return false;
+  if ((e.target as Element).closest('a, button, input, select, textarea, summary, label')) return false;
+  return !window.getSelection()?.toString();
+}
+
 function JobCard({ job, expanded, onToggle }: { job: JobSearchItem; expanded: boolean; onToggle: () => void }) {
   const t = useT();
   const place = formatPlace(job, t);
@@ -383,7 +393,8 @@ function JobCard({ job, expanded, onToggle }: { job: JobSearchItem; expanded: bo
 
   return (
     <li className={expanded ? 'job-card expanded' : 'job-card'} id={cardId(job.referenznummer)}>
-      <div className="card-head">
+      {/* The whole head opens and closes the card; the title link stays the keyboard and screen reader control. */}
+      <div className="card-head" onClick={(e) => isPlainClick(e) && onToggle()}>
         <CardLogo hash={job.arbeitgeberKundennummerHash} company={job.firma} />
         <div className="card-text">
           <a className="job-title" href={href} onClick={onTitleClick} aria-expanded={expanded} aria-controls={bodyId}>
@@ -407,17 +418,20 @@ function JobCard({ job, expanded, onToggle }: { job: JobSearchItem; expanded: bo
         </div>
       </div>
       {expanded && (
-        <div className="job-body" id={bodyId}>
+        // A click on the open card's plain text closes it again, like a click on its head.
+        <div className="job-body" id={bodyId} onClick={(e) => isPlainClick(e) && onToggle()}>
+          <div className="actions card-actions">
+            <a className="button primary" href={href} onClick={onLinkClick}>
+              <OpenPageIcon />
+              {t.card.openAsPage}
+            </a>
+            <a className="button primary" href={`${href}#${LETTER_ANCHOR}`} onClick={onLinkClick}>
+              <ApplyIcon />
+              {t.card.writeApplication}
+            </a>
+          </div>
           <CardDetails refnr={job.referenznummer} />
           <div className="job-body-footer">
-            <span className="footer-links">
-              <a href={href} onClick={onLinkClick}>
-                {t.card.openAsPage}
-              </a>
-              <a href={`${href}#${LETTER_ANCHOR}`} onClick={onLinkClick}>
-                {t.card.writeApplication}
-              </a>
-            </span>
             <button type="button" className="link-button" onClick={onToggle}>
               {t.card.collapse}
             </button>

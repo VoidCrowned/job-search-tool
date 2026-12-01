@@ -53,6 +53,32 @@ describe('expanding cards', () => {
     expect(await within(card(second.stellenangebotsTitel)).findByText('Open as page')).toBeTruthy();
   });
 
+  it('opens and closes with a click anywhere on the card, but not on its links or buttons', async () => {
+    routeFetch();
+    render(<App />);
+    const title = await screen.findByText(first.stellenangebotsTitel);
+    const isOpen = () => title.getAttribute('aria-expanded') === 'true';
+    fireEvent.click(within(card(first.stellenangebotsTitel)).getByText(first.firma!));
+    expect(isOpen()).toBe(true);
+    const body = within(card(first.stellenangebotsTitel));
+    const ad = await body.findByText(/Gemeinsam die Pflege von morgen gestalten/);
+    // The two buttons at the top of the open card: Open as page and Apply, both primary.
+    const top = [...card(first.stellenangebotsTitel).querySelectorAll<HTMLAnchorElement>('.card-actions a')];
+    expect(top.map((a) => [a.textContent, a.className])).toEqual([
+      ['Open as page', 'button primary'],
+      ['Apply', 'button primary'],
+    ]);
+    // Links keep their job; text selections don't count as clicks.
+    fireEvent.click(body.getByText('View on arbeitsagentur.de'), { button: 0 });
+    expect(isOpen()).toBe(true);
+    const selection = vi.spyOn(window, 'getSelection').mockReturnValue({ toString: () => 'Pflege' } as Selection);
+    fireEvent.click(ad);
+    expect(isOpen()).toBe(true);
+    selection.mockRestore();
+    fireEvent.click(ad);
+    expect(isOpen()).toBe(false);
+  });
+
   it('collapses on a second click or via the Collapse button', async () => {
     routeFetch();
     render(<App />);

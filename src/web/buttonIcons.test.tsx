@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-// Every button-styled element carries a small icon in front of its text (data-icon, see styles.css).
+// Every button-styled element carries an icon (ButtonIcons.tsx) in front of its text.
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, render, screen } from '@testing-library/react';
 import { App } from './App.tsx';
@@ -9,7 +9,7 @@ import searchFixture from '../api/fixtures/search.json';
 const BUTTONS = 'button.primary, .button, .small-button';
 
 function withoutIcon(): string[] {
-  return [...document.querySelectorAll<HTMLElement>(BUTTONS)].filter((el) => !el.dataset.icon).map((el) => el.textContent ?? '');
+  return [...document.querySelectorAll<HTMLElement>(BUTTONS)].filter((el) => !el.querySelector(':scope > svg.btn-icon')).map((el) => el.textContent ?? '');
 }
 
 afterEach(() => {

@@ -48,7 +48,7 @@ describe('saved searches', () => {
     render(<App />);
     const button = await saveButton();
     fireEvent.click(button);
-    await waitFor(() => expect(button.textContent).toBe('Saved ✓'));
+    await waitFor(() => expect(button.textContent).toBe('Saved'));
     expect(button.getAttribute('aria-pressed')).toBe('true');
     expect(puts(fetch)[0].map((s) => s.query)).toEqual(['was=Pflege&wo=Hamburg&umkreis=50&arbeitszeit=tz']);
     fireEvent.click(button);

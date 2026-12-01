@@ -1,4 +1,5 @@
 // "Write application" section on the job page: generate a letter, edit it, save it, copy it.
+import { ApplyIcon, CopyIcon, RegenerateIcon, SaveIcon, SparklesIcon, TemplateIcon } from './ButtonIcons.tsx';
 import { CheckIcon } from './icons.tsx';
 import { StableLabel } from './StableLabel.tsx';
 import { useEffect, useRef, useState } from 'react';
@@ -96,7 +97,8 @@ export function LetterPanel({ refnr }: { refnr: string }) {
       <div className="letter-head">
         <h2 id="letter-title">{t.letter.title}</h2>
         {!open && (
-          <button type="button" className="primary" data-icon="✎" onClick={() => setOpen(true)}>
+          <button type="button" className="primary" onClick={() => setOpen(true)}>
+            <ApplyIcon />
             {t.letter.open}
           </button>
         )}
@@ -233,17 +235,18 @@ function LetterEditor({ refnr, initial, profile, config }: { refnr: string; init
           </select>
         </label>
         {config.ai && (
-          <button type="button" className="primary" data-icon="✦" onClick={() => generate('ai')} disabled={status.kind === 'working'}>
+          <button type="button" className="primary" onClick={() => generate('ai')} disabled={status.kind === 'working'}>
+            <SparklesIcon />
             {status.kind === 'working' && status.mode === 'ai' && !status.regenerate ? t.letter.working : t.letter.writeWithClaude}
           </button>
         )}
         <button
           type="button"
           className={config.ai ? 'button' : 'primary'}
-          data-icon="▤"
           onClick={() => generate('template')}
           disabled={status.kind === 'working'}
         >
+          <TemplateIcon />
           {status.kind === 'working' && status.mode === 'template' ? t.letter.working : t.letter.fillTemplate}
         </button>
       </div>
@@ -315,10 +318,10 @@ function LetterEditor({ refnr, initial, profile, config }: { refnr: string; init
                   <button
                     type="button"
                     className="button"
-                    data-icon="↻"
                     onClick={() => generate('ai', true)}
                     disabled={ticked.size === 0 || status.kind === 'working'}
                   >
+                    <RegenerateIcon />
                     {status.kind === 'working' && status.regenerate ? t.letter.working : t.letter.regenerate}
                   </button>
                 </>
@@ -336,11 +339,13 @@ function LetterEditor({ refnr, initial, profile, config }: { refnr: string; init
             </div>
           )}
           <div className="form-actions">
-            <button type="button" className="primary" data-icon="✓" onClick={save} disabled={!dirty || status.kind === 'working'}>
+            <button type="button" className="primary" onClick={save} disabled={!dirty || status.kind === 'working'}>
+              <SaveIcon />
               {t.letter.save}
             </button>
-            {/* No icon while "✓ Copied" shows: that label brings its own. */}
-            <button type="button" className="button copy-button" data-icon={justCopied ? undefined : '⧉'} onClick={copy}>
+            {/* No icon while "Copied" shows: that label brings its own check mark. */}
+            <button type="button" className="button copy-button" onClick={copy}>
+              {!justCopied && <CopyIcon />}
               <StableLabel
                 labels={[
                   t.letter.copy,

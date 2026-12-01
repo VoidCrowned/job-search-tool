@@ -1,4 +1,5 @@
 // Saved searches (#107): the Save button above the results, the buttons on the start page, and their own page.
+import { RemoveIcon, SearchIcon, StarFilledIcon, StarIcon } from './ButtonIcons.tsx';
 import { useEffect } from 'react';
 import { parseSearchParams } from '../api/params.ts';
 import { MAX_SAVED_SEARCHES, searchLabel, type SavedSearch } from '../shared/savedSearches.ts';
@@ -39,12 +40,12 @@ export function SaveSearchButton({ query }: { query: string }) {
       <button
         type="button"
         className="primary small"
-        data-icon={saved || full ? '★' : '☆'}
         disabled={!searches || full}
         aria-pressed={saved}
         title={saved ? t.saved.isSavedTitle : full ? t.saved.fullTitle : undefined}
         onClick={() => void (saved ? removeSearch(query) : saveSearch(query))}
       >
+        {saved || full ? <StarFilledIcon /> : <StarIcon />}
         {saved ? t.saved.isSaved : full ? t.saved.full(MAX_SAVED_SEARCHES) : t.saved.save}
       </button>
     </span>
@@ -60,7 +61,8 @@ export function SavedSearchButtons({ searches }: { searches: SavedSearch[] }) {
         const label = searchLabel(s.query);
         return (
           <li key={s.query} className="saved-chip">
-            <a className="button" data-icon="⌕" href={searchHref(s)} onClick={onLinkClick} title={describeFilters(s.query, t)}>
+            <a className="button" href={searchHref(s)} onClick={onLinkClick} title={describeFilters(s.query, t)}>
+              <SearchIcon />
               {label}
             </a>
             <button type="button" className="chip-remove" aria-label={t.saved.removeLabel(label)} title={t.saved.removeLabel(label)} onClick={() => void removeSearch(s.query)}>
@@ -104,7 +106,8 @@ export function SavedSearchesPage() {
                     {date && ` · ${t.saved.savedOn(date)}`}
                   </div>
                 </div>
-                <button type="button" className="small-button danger" data-icon="✕" aria-label={t.saved.removeLabel(label)} onClick={() => void removeSearch(s.query)}>
+                <button type="button" className="small-button danger" aria-label={t.saved.removeLabel(label)} onClick={() => void removeSearch(s.query)}>
+                  <RemoveIcon />
                   {t.saved.remove}
                 </button>
               </li>

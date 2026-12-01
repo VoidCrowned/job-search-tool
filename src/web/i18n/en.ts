@@ -188,7 +188,7 @@ export const en = {
   },
 
   card: {
-    writeApplication: 'Write application',
+    writeApplication: 'Apply',
     publishedOn: (date: string) => `Published ${date}`,
     homeOffice: 'Home office',
     externalAd: 'External ad',
@@ -202,7 +202,7 @@ export const en = {
     loading: 'Loading saved searches…',
     empty: 'No saved searches yet. Run a search and click “Save search” above the results.',
     save: 'Save search',
-    isSaved: 'Saved ✓',
+    isSaved: 'Saved',
     isSavedTitle: 'Saved. Click to remove it from your saved searches.',
     full: (max: number) => `List full (${max} of ${max})`,
     fullTitle: 'Remove a saved search to save this one.',
@@ -215,7 +215,7 @@ export const en = {
   },
 
   tools: {
-    backToTop: '↑ Back to top',
+    backToTop: 'Back to top',
     collapseAll: (n: number) => `Collapse all (${n})`,
   },
 

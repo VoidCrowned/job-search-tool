@@ -185,7 +185,7 @@ export const de: Messages = {
   },
 
   card: {
-    writeApplication: 'Bewerbung schreiben',
+    writeApplication: 'Bewerben',
     publishedOn: (date) => `Veröffentlicht am ${date}`,
     homeOffice: 'Homeoffice',
     externalAd: 'Externe Anzeige',
@@ -199,7 +199,7 @@ export const de: Messages = {
     loading: 'Gespeicherte Suchen werden geladen…',
     empty: 'Noch keine gespeicherten Suchen. Starte eine Suche und klick über den Ergebnissen auf „Suche speichern“.',
     save: 'Suche speichern',
-    isSaved: 'Gespeichert ✓',
+    isSaved: 'Gespeichert',
     isSavedTitle: 'Gespeichert. Klick, um sie aus deinen gespeicherten Suchen zu entfernen.',
     full: (max) => `Liste voll (${max} von ${max})`,
     fullTitle: 'Entferne eine gespeicherte Suche, um diese zu speichern.',
@@ -212,7 +212,7 @@ export const de: Messages = {
   },
 
   tools: {
-    backToTop: '↑ Nach oben',
+    backToTop: 'Nach oben',
     collapseAll: (n) => `Alle zuklappen (${n})`,
   },
 
