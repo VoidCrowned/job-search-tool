@@ -13,6 +13,7 @@ export const en = {
     notFound: 'Page not found.',
     backToSearch: 'Back to search',
     profile: 'Profile',
+    savedSearches: 'Saved searches',
     dataSource: 'Data:',
     staysInBrowser: 'Your key, profile and letters stay in this browser.',
     privacy: 'Privacy',
@@ -51,7 +52,7 @@ export const en = {
     },
     backup: {
       title: 'Backup',
-      intro: 'Download your profile and all letters as one file, or load such a file, e.g. on another computer. Loading replaces your profile and adds the letters to yours.',
+      intro: 'Download your profile, all letters and your saved searches as one file, or load such a file, e.g. on another computer. Loading replaces your profile and adds the letters and saved searches to yours.',
       includeKey: 'Include my API key in the file (keep the file private)',
       export: 'Export',
       import: 'Import…',
@@ -188,6 +189,24 @@ export const en = {
     externalAd: 'External ad',
     openAsPage: 'Open as page',
     collapse: 'Collapse',
+  },
+
+  saved: {
+    title: 'Saved searches',
+    intro: (max: number) => `Your saved searches, with all their filters (up to ${max}). Click one to run it again.`,
+    loading: 'Loading saved searches…',
+    empty: 'No saved searches yet. Run a search and click “Save search” above the results.',
+    save: 'Save search',
+    isSaved: 'Saved ✓',
+    isSavedTitle: 'Saved. Click to remove it from your saved searches.',
+    full: (max: number) => `List full (${max} of ${max})`,
+    fullTitle: 'Remove a saved search to save this one.',
+    remove: 'Remove',
+    removeLabel: (label: string) => `Remove saved search “${label}”`,
+    savedOn: (date: string) => `Saved ${date}`,
+    noFilters: 'No filters',
+    idle: 'Enter a job title or a place, or use one of your saved searches:',
+    list: 'Your saved searches',
   },
 
   tools: {

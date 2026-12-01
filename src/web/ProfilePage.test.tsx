@@ -73,7 +73,7 @@ describe('profile page', () => {
     expect(window.location.pathname).toBe('/profile');
     expect(screen.getByText('Profile').getAttribute('aria-current')).toBe('page');
     expect(screen.getByText('Job search').getAttribute('aria-current')).toBeNull();
-    expect(screen.getByRole('navigation', { name: 'Main navigation' }).textContent).toBe('Job search|Profile');
+    expect(screen.getByRole('navigation', { name: 'Main navigation' }).textContent).toBe('Job search|Profile|Saved searches');
     expect(await screen.findByLabelText('Full name')).toBeTruthy();
   });
 

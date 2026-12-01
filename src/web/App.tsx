@@ -6,6 +6,7 @@ import { isHosted } from './backend/index.ts';
 import { lastSearchHref } from './lastSearch.ts';
 import { resetResultsScroll } from './resultsView.ts';
 import { SearchPage } from './SearchPage.tsx';
+import { SavedSearchesPage } from './SavedSearches.tsx';
 import { ThemeSelect } from './theme.tsx';
 import { appHref, onLinkClick, useLocation } from './router.ts';
 
@@ -13,6 +14,7 @@ function Route({ pathname, search }: { pathname: string; search: string }) {
   const t = useT();
   if (pathname === '/') return <SearchPage search={search} />;
   if (pathname === '/profile') return <ProfilePage />;
+  if (pathname === '/saved') return <SavedSearchesPage />;
   if (pathname === '/about' && isHosted) return <AboutPage />;
   const job = /^\/job\/([^/]+)$/.exec(pathname);
   if (job) {
@@ -49,6 +51,7 @@ function Shell() {
   const t = useT();
   const location = useLocation();
   const onProfile = location.pathname === '/profile';
+  const onSaved = location.pathname === '/saved';
   // "Job search" goes back to the last search of this tab, not to an empty one.
   const searchHref = location.pathname === '/' ? `/${location.search}` : lastSearchHref();
 
@@ -57,7 +60,7 @@ function Shell() {
       <header className="site-header">
         {/* Pages on the left, settings (language, theme) on the right. */}
         <nav className="site-nav" aria-label={t.app.navigation}>
-          <a href={appHref(searchHref)} onClick={openSearchFresh} className="nav-link" aria-current={onProfile ? undefined : 'page'}>
+          <a href={appHref(searchHref)} onClick={openSearchFresh} className="nav-link" aria-current={onProfile || onSaved ? undefined : 'page'}>
             {t.app.jobSearch}
           </a>
           <span className="nav-separator" aria-hidden="true">
@@ -65,6 +68,12 @@ function Shell() {
           </span>
           <a href={appHref('/profile')} onClick={onLinkClick} className="nav-link" aria-current={onProfile ? 'page' : undefined}>
             {t.app.profile}
+          </a>
+          <span className="nav-separator" aria-hidden="true">
+            |
+          </span>
+          <a href={appHref('/saved')} onClick={onLinkClick} className="nav-link" aria-current={onSaved ? 'page' : undefined}>
+            {t.app.savedSearches}
           </a>
         </nav>
         <div className="header-controls">

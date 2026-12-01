@@ -19,18 +19,18 @@ afterEach(() => {
 });
 
 describe('search page', () => {
-  it('asks for input before searching', () => {
+  it('asks for input before searching', async () => {
     const fetch = mockFetch(searchFixture);
     render(<App />);
-    expect(screen.getByText(/Enter a job title or a place/)).toBeTruthy();
-    expect(fetch).not.toHaveBeenCalled();
+    expect(await screen.findByText(/Enter a job title or a place/)).toBeTruthy();
+    expect(fetch.mock.calls.map((c) => (c as unknown as [string])[0])).toEqual(['/api/searches']);
   });
 
   it('start page: intro and example searches that run on click', async () => {
     const fetch = mockFetch(searchFixture);
     render(<App />);
     expect(screen.getByText(/Search job ads from the Bundesagentur für Arbeit/)).toBeTruthy();
-    const examples = within(screen.getByRole('list', { name: 'Example searches' })).getAllByRole('link');
+    const examples = within(await screen.findByRole('list', { name: 'Example searches' })).getAllByRole('link');
     expect(examples.map((a) => a.textContent)).toEqual(['Pflege, Hamburg', 'Softwareentwickler, Berlin', 'Erzieher, München', 'Elektriker, Köln']);
     expect(examples[0].getAttribute('href')).toBe('/?was=Pflege&wo=Hamburg');
     fireEvent.click(examples[0]);
@@ -38,7 +38,7 @@ describe('search page', () => {
     expect(await screen.findByText(searchFixture.ergebnisliste[0].stellenangebotsTitel)).toBeTruthy();
     expect((screen.getByPlaceholderText('Job title, keyword') as HTMLInputElement).value).toBe('Pflege');
     expect(screen.queryByRole('list', { name: 'Example searches' })).toBeNull();
-    expect(fetch).toHaveBeenCalledTimes(1);
+    expect(fetch.mock.calls.filter((c) => (c as unknown as [string])[0].startsWith('/api/jobs'))).toHaveLength(1);
   });
 
   it('shows results from the URL query', async () => {
@@ -193,12 +193,12 @@ describe('search page', () => {
     expect(screen.queryByRole('listbox')).toBeNull();
   });
 
-  it('starts in the saved language', () => {
+  it('starts in the saved language', async () => {
     localStorage.setItem('jobsuche:lang', 'es');
     mockFetch(searchFixture);
     render(<App />);
     expect(screen.getByText('Buscar')).toBeTruthy();
-    expect(screen.getByText(/Introduce un puesto/)).toBeTruthy();
+    expect(await screen.findByText(/Introduce un puesto/)).toBeTruthy();
   });
 
   it('shows an empty state', async () => {

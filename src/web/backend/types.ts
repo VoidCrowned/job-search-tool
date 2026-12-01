@@ -4,6 +4,7 @@ import type { JobDetails, SearchResponse } from '../../api/types.ts';
 import type { LanguageChoice, LetterFile, LetterLanguage, LetterVersion } from '../../shared/letter.ts';
 import type { Profile } from '../../shared/profile.ts';
 import type { Backup } from '../../shared/backup.ts';
+import type { SavedSearch } from '../../shared/savedSearches.ts';
 
 export interface AiConfig {
   ai: boolean;
@@ -41,13 +42,17 @@ export interface Backend {
   getProfile(signal?: AbortSignal): Promise<Profile>;
   saveProfile(profile: Profile): Promise<Profile>;
 
+  /** Saved searches (#107), oldest first. Saving replaces the whole list. */
+  getSavedSearches(signal?: AbortSignal): Promise<SavedSearch[]>;
+  saveSavedSearches(searches: SavedSearch[]): Promise<SavedSearch[]>;
+
   getLetters(refnr: string): Promise<LetterFile>;
   generateLetter(refnr: string, request: GenerateRequest): Promise<LetterResult>;
   saveVersion(refnr: string, version: { text: string; language: LetterLanguage }): Promise<LetterResult>;
 
   /** Everything personal as one file. `includeKey` only has an effect online (locally the key stays in .env). */
   exportData(includeKey: boolean): Promise<Backup>;
-  /** Replaces the profile and adds the letters to the existing ones. The key (if any) is set separately. */
+  /** Replaces the profile and adds the letters and saved searches to the existing ones. The key (if any) is set separately. */
   importData(backup: Backup): Promise<{ letters: number }>;
 
   aiConfig(): Promise<AiConfig>;

@@ -3,6 +3,7 @@ import type { JobDetails, SearchResponse } from '../../api/types.ts';
 import type { LetterFile } from '../../shared/letter.ts';
 import type { Profile } from '../../shared/profile.ts';
 import type { Backup } from '../../shared/backup.ts';
+import type { SavedSearch } from '../../shared/savedSearches.ts';
 import { deleteJson, getJson, sendJson } from '../api.ts';
 import type { AiConfig, Backend, KeyStatus, LetterResult } from './types.ts';
 
@@ -16,6 +17,9 @@ export const localBackend: Backend = {
 
   getProfile: (signal) => getJson<Profile>('/api/profile', signal),
   saveProfile: (profile) => sendJson<Profile>('PUT', '/api/profile', profile),
+
+  getSavedSearches: (signal) => getJson<SavedSearch[]>('/api/searches', signal),
+  saveSavedSearches: (searches) => sendJson<SavedSearch[]>('PUT', '/api/searches', searches),
 
   getLetters: (refnr) => getJson<LetterFile>(letters(refnr)),
   generateLetter: (refnr, request) => sendJson<LetterResult>('POST', `${letters(refnr)}/generate`, request),

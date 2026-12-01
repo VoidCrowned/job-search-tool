@@ -1,8 +1,9 @@
-// Local file storage for personal data (profile, letters). Lives in data/ by default, which git ignores.
+// Local file storage for personal data (profile, letters, saved searches). Lives in data/ by default, which git ignores.
 import { mkdir, readdir, readFile, rename, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { MAX_VERSIONS, type LetterFile } from '../shared/letter.ts';
 import { emptyProfile, parseProfile, type Profile } from '../shared/profile.ts';
+import { parseSavedSearches, type SavedSearch } from '../shared/savedSearches.ts';
 
 export interface Storage {
   readonly dir: string;
@@ -12,6 +13,8 @@ export interface Storage {
   writeLetters(file: LetterFile): Promise<void>;
   /** Every job's letters, for the backup file. */
   listLetters(): Promise<LetterFile[]>;
+  readSearches(): Promise<SavedSearch[]>;
+  writeSearches(searches: SavedSearch[]): Promise<void>;
 }
 
 /** Reference numbers become file names: keep only safe characters. */
@@ -38,6 +41,7 @@ async function writeJson(path: string, data: unknown): Promise<void> {
 export function createStorage(dir: string = process.env.DATA_DIR ?? 'data'): Storage {
   const profilePath = join(dir, 'profile.json');
   const lettersDir = join(dir, 'letters');
+  const searchesPath = join(dir, 'searches.json');
   const ensureDir = () => mkdir(dir, { recursive: true });
 
   return {
@@ -67,6 +71,13 @@ export function createStorage(dir: string = process.env.DATA_DIR ?? 'data'): Sto
       });
       const files = await Promise.all(names.filter((n) => n.endsWith('.json')).map((n) => readJson(join(lettersDir, n))));
       return files.filter((f): f is LetterFile => Boolean(f) && Array.isArray((f as LetterFile).versions));
+    },
+    async readSearches() {
+      return parseSavedSearches(await readJson(searchesPath));
+    },
+    async writeSearches(searches) {
+      await ensureDir();
+      await writeJson(searchesPath, searches);
     },
   };
 }

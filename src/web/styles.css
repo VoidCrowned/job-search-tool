@@ -161,8 +161,47 @@ label.check { display: inline-flex; gap: var(--space-2); align-items: center; fo
 .examples { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
 .examples .button { color: var(--text); }
 .examples .button:hover { border-color: var(--accent); color: var(--accent); }
+.saved-chip { display: inline-flex; }
+.saved-chip .button { border-radius: 6px 0 0 6px; }
+.chip-remove {
+  padding: 0 var(--space-3);
+  border: 1px solid var(--border);
+  border-left: 0;
+  border-radius: 0 6px 6px 0;
+  background: var(--surface);
+  color: var(--muted);
+  cursor: pointer;
+}
+.chip-remove:hover { color: var(--error); }
+
+/* Saved searches page */
+.saved-page h1 { margin: 0 0 var(--space-1); font-size: var(--text-2xl); }
+.saved-list { list-style: none; padding: 0; margin: var(--space-4) 0 0; display: grid; gap: var(--space-2); }
+.saved-row {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-4);
+  background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: var(--space-3) var(--space-4);
+}
+.saved-text { min-width: 0; }
+.saved-title { font-weight: 600; text-decoration: none; }
+.saved-title:hover { text-decoration: underline; }
+.saved-meta { color: var(--muted); font-size: var(--text-sm); margin-top: var(--space-1); }
 .error { color: var(--error); }
-.count { color: var(--muted); margin: 0 0 var(--space-3); }
+.count { color: var(--muted); margin: 0; }
+.count-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-2) var(--space-4); margin: 0 0 var(--space-3); }
+.count-row .hint { margin: 0; }
+.save-search { display: inline-flex; align-items: center; gap: var(--space-3); margin-left: auto; font-size: var(--text-sm); }
+.small-button {
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+.small-button:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+.small-button.active { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+.small-button:disabled { color: var(--muted); cursor: default; }
 .job-list { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-2); }
 .job-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: var(--space-3) var(--space-4); }
 .job-card { transition: border-color 0.15s, box-shadow 0.15s; }

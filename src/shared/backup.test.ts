@@ -8,8 +8,16 @@ const file = (refnr: string, versions: LetterVersion[]): LetterFile => ({ refnr,
 const profile = { ...emptyProfile(), name: 'Void' };
 
 describe('backup file', () => {
-  it('round-trips profile, letters and an included key', () => {
-    const backup = makeBackup(profile, [file('10001-1-S', [v('a', '2026-11-01T10:00:00Z')])], 'sk-or-v1-0123456789abcdefWXYZ', new Date('2026-11-25T12:00:00Z'));
+  it('round-trips profile, letters, saved searches and an included key', () => {
+    const backup = makeBackup(
+      {
+        profile,
+        letters: [file('10001-1-S', [v('a', '2026-11-01T10:00:00Z')])],
+        searches: [{ query: 'was=Pflege&wo=Hamburg&umkreis=50', savedAt: '2026-11-20T10:00:00Z' }],
+        apiKey: 'sk-or-v1-0123456789abcdefWXYZ',
+      },
+      new Date('2026-11-25T12:00:00Z'),
+    );
     expect(parseBackup(JSON.parse(JSON.stringify(backup)))).toEqual({ backup, skipped: 0 });
     expect(backup.exportedAt).toBe('2026-11-25T12:00:00.000Z');
     expect(backupFileName(new Date('2026-11-25T12:00:00Z'))).toBe('job-search-backup-2026-11-25.json');
@@ -20,6 +28,10 @@ describe('backup file', () => {
     expect(parseBackup([]).error).toBeDefined();
     expect(parseBackup({ app: 'job-search-tool', version: 2 }).error).toMatch(/version/);
     expect(parseBackup({ app: 'job-search-tool', version: 1, profile: { name: 42 } }).error).toMatch(/profile/);
+  });
+
+  it('reads backups from before saved searches existed', () => {
+    expect(parseBackup({ app: 'job-search-tool', version: 1, profile, letters: [] }).backup?.searches).toEqual([]);
   });
 
   it('skips broken letters, extra fields and invalid keys', () => {

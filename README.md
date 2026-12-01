@@ -13,6 +13,8 @@ npm run dev
 
 Then open http://localhost:5173.
 
+**Save search** above the results keeps a search with all its filters (up to 20). Saved searches show up on the start page and under **Saved searches** at the top.
+
 ## Application letters
 
 1. Fill in **Profile** (top right): your details and your CV as plain text. **Load example profile** fills in a made-up person to try it out.
@@ -29,7 +31,7 @@ Each letter costs about 8 cents with the default model (Claude Opus 5.5). `npm r
 
 ## Online version
 
-The online version is the same website, but everything personal stays in your browser: profile, letters and your API key (sent only to OpenRouter or Anthropic when Claude writes). Job searches go through a small relay on Cloudflare (`worker/`), because the Jobsuche API can't be called from a browser directly. Use **Profile → Backup → Export** to keep a copy of your data.
+The online version is the same website, but everything personal stays in your browser: profile, letters, saved searches and your API key (sent only to OpenRouter or Anthropic when Claude writes). Job searches go through a small relay on Cloudflare (`worker/`), because the Jobsuche API can't be called from a browser directly. Use **Profile → Backup → Export** to keep a copy of your data.
 
 It is deployed by `.github/workflows/deploy.yml` on every push to `main`, once the repository variable `ONLINE` is `true` and the secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` are set. The optional variable `IMPRINT` adds an imprint to the privacy page.
 
@@ -43,7 +45,7 @@ It is deployed by `.github/workflows/deploy.yml` on every push to `main`, once t
 
 ## Private data
 
-Anything personal (profile, letters, API key) stays in `.env` and `data/`, which are never committed. The local server only answers requests from this computer.
+Anything personal (profile, letters, saved searches, API key) stays in `.env` and `data/`, which are never committed. The local server only answers requests from this computer.
 
 ## Licence
 

@@ -24,6 +24,8 @@ import { LETTER_ANCHOR } from './LetterPanel.tsx';
 import { useJobDetails } from './jobDetails.ts';
 import { PageTools } from './PageTools.tsx';
 import { readDraft, rememberDraft, rememberSearch } from './lastSearch.ts';
+import { SavedSearchButtons, SaveSearchButton } from './SavedSearches.tsx';
+import { useSavedSearches } from './savedSearchStore.ts';
 import { clearResultsView, readResultsView, saveResultsView } from './resultsView.ts';
 import { appHref, navigate, onBeforeNavigate, onLinkClick } from './router.ts';
 
@@ -74,9 +76,21 @@ const EXAMPLES: { was: string; wo: string }[] = [
   { was: 'Elektriker', wo: 'Köln' },
 ];
 
-/** Shown before the first search: what the site does, plus a few searches to click. */
+/** Shown before the first search: what the site does, plus the saved searches (#107) or a few examples to click. */
 function StartPage() {
   const t = useT();
+  const { searches } = useSavedSearches();
+  // Nothing until the saved searches are known, so the examples don't flash up first.
+  if (!searches) return <p className="start-intro">{t.search.intro}</p>;
+  if (searches.length) {
+    return (
+      <div className="start">
+        <p className="start-intro">{t.search.intro}</p>
+        <p className="hint">{t.saved.idle}</p>
+        <SavedSearchButtons searches={searches} />
+      </div>
+    );
+  }
   return (
     <div className="start">
       <p className="start-intro">{t.search.intro}</p>
@@ -301,7 +315,12 @@ function Results({ query, data, params }: { query: string; data: SearchResponse;
     setExpanded(new Set());
   };
   if (data.maxErgebnisse === 0 || items.length === 0) {
-    return <p className="hint">{t.search.noResults}</p>;
+    return (
+      <div className="count-row">
+        <p className="hint">{t.search.noResults}</p>
+        <SaveSearchButton query={query} />
+      </div>
+    );
   }
   const lastPage = Math.max(1, Math.min(Math.ceil(data.maxErgebnisse / params.size), Math.floor(MAX_RESULT_WINDOW / params.size)));
   const pageHref = (page: number) => appHref(`/?${toAppQuery({ ...params, page })}`);
@@ -309,9 +328,12 @@ function Results({ query, data, params }: { query: string; data: SearchResponse;
 
   return (
     <>
-      <p className="count">
-        {t.search.count(formatNumber(data.maxErgebnisse, t), data.woOutput?.bereinigterOrt, from, from + items.length - 1)}
-      </p>
+      <div className="count-row">
+        <p className="count">
+          {t.search.count(formatNumber(data.maxErgebnisse, t), data.woOutput?.bereinigterOrt, from, from + items.length - 1)}
+        </p>
+        <SaveSearchButton query={query} />
+      </div>
       <ol className="job-list">
         {items.map((job) => (
           <JobCard

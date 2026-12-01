@@ -100,6 +100,23 @@ describe('browser backend', () => {
     expect(err).toMatchObject({ status: 422, code: 'AI_REFUSED' });
   });
 
+  it('keeps saved searches in browser storage, validated, and in the backup', async () => {
+    const a = setup();
+    expect(await a.backend.getSavedSearches()).toEqual([]);
+    const saved = await a.backend.saveSavedSearches([
+      { query: 'wo=Hamburg&was=Pflege', savedAt: '2026-12-01T10:00:00Z' },
+      { query: 'umkreis=5', savedAt: '' },
+    ]);
+    expect(saved).toEqual([{ query: 'was=Pflege&wo=Hamburg', savedAt: '2026-12-01T10:00:00Z' }]);
+    expect(await a.backend.getSavedSearches()).toEqual(saved);
+    const backup = await a.backend.exportData(false);
+    expect(backup.searches).toEqual(saved);
+    const b = setup();
+    await b.backend.saveSavedSearches([{ query: 'was=Koch', savedAt: '' }]);
+    await b.backend.importData(JSON.parse(JSON.stringify(backup)));
+    expect((await b.backend.getSavedSearches()).map((x) => x.query)).toEqual(['was=Koch', 'was=Pflege&wo=Hamburg']);
+  });
+
   it('exports everything (key only when asked) and imports it into another browser', async () => {
     const a = setup();
     await a.backend.saveProfile({ ...emptyProfile(), name: 'Void' });

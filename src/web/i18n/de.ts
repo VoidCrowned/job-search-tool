@@ -11,6 +11,7 @@ export const de: Messages = {
     notFound: 'Seite nicht gefunden.',
     backToSearch: 'Zurück zur Suche',
     profile: 'Profil',
+    savedSearches: 'Gespeicherte Suchen',
     dataSource: 'Daten:',
     staysInBrowser: 'Schlüssel, Profil und Anschreiben bleiben in diesem Browser.',
     privacy: 'Datenschutz',
@@ -49,7 +50,7 @@ export const de: Messages = {
     },
     backup: {
       title: 'Sicherung',
-      intro: 'Lade dein Profil und alle Anschreiben als eine Datei herunter oder lade so eine Datei, z. B. auf einem anderen Computer. Beim Laden wird dein Profil ersetzt und die Anschreiben kommen zu deinen dazu.',
+      intro: 'Lade dein Profil, alle Anschreiben und deine gespeicherten Suchen als eine Datei herunter oder lade so eine Datei, z. B. auf einem anderen Computer. Beim Laden wird dein Profil ersetzt und die Anschreiben und gespeicherten Suchen kommen zu deinen dazu.',
       includeKey: 'Meinen API-Schlüssel mit in die Datei packen (Datei dann privat halten)',
       export: 'Exportieren',
       import: 'Importieren…',
@@ -185,6 +186,24 @@ export const de: Messages = {
     externalAd: 'Externe Anzeige',
     openAsPage: 'Als eigene Seite öffnen',
     collapse: 'Zuklappen',
+  },
+
+  saved: {
+    title: 'Gespeicherte Suchen',
+    intro: (max) => `Deine gespeicherten Suchen, mit allen Filtern (bis zu ${max}). Klick auf eine, um sie erneut auszuführen.`,
+    loading: 'Gespeicherte Suchen werden geladen…',
+    empty: 'Noch keine gespeicherten Suchen. Starte eine Suche und klick über den Ergebnissen auf „Suche speichern“.',
+    save: 'Suche speichern',
+    isSaved: 'Gespeichert ✓',
+    isSavedTitle: 'Gespeichert. Klick, um sie aus deinen gespeicherten Suchen zu entfernen.',
+    full: (max) => `Liste voll (${max} von ${max})`,
+    fullTitle: 'Entferne eine gespeicherte Suche, um diese zu speichern.',
+    remove: 'Entfernen',
+    removeLabel: (label) => `Gespeicherte Suche „${label}“ entfernen`,
+    savedOn: (date) => `Gespeichert am ${date}`,
+    noFilters: 'Keine Filter',
+    idle: 'Gib einen Jobtitel oder einen Ort ein, oder nimm eine deiner gespeicherten Suchen:',
+    list: 'Deine gespeicherten Suchen',
   },
 
   tools: {

@@ -7,6 +7,7 @@ import { backend, isHosted, type KeyStatus } from './backend/index.ts';
 import { TextSkeleton } from './Skeleton.tsx';
 import { StableLabel } from './StableLabel.tsx';
 import { useT } from './i18n/index.tsx';
+import { reloadSavedSearches } from './savedSearchStore.ts';
 
 const SECTIONS: { key: 'personal' | 'goals' | 'cv'; fields: ProfileField[] }[] = [
   { key: 'personal', fields: ['name', 'email', 'phone', 'street', 'postcode', 'city'] },
@@ -189,6 +190,7 @@ function BackupSection({ onImported }: { onImported: () => void }) {
     setState({ kind: 'working' });
     try {
       const { letters } = await backend.importData(backup);
+      reloadSavedSearches();
       if (backup.apiKey) await backend.setKey(backup.apiKey);
       setState({ kind: 'imported', letters, skipped });
       onImported();

@@ -13,6 +13,7 @@ import { updateEnvFile } from './envFile.ts';
 import { isValidApiKey, keyHint } from '../shared/apiKey.ts';
 import { describeError } from '../shared/errors.ts';
 import { makeBackup, mergeLetterFiles, parseBackup } from '../shared/backup.ts';
+import { mergeSavedSearches, parseSavedSearches } from '../shared/savedSearches.ts';
 
 export interface AppOptions {
   client?: JobsucheClient;
@@ -185,8 +186,20 @@ export function createApp(options: AppOptions = {}) {
 
   app.get('/api/profile', async (c) => c.json(await storage.readProfile()));
 
+  // Saved searches (#107): the whole list is replaced at once (max MAX_SAVED_SEARCHES, checked by parseSavedSearches).
+  app.get('/api/searches', async (c) => c.json(await storage.readSearches()));
+  app.put('/api/searches', async (c) => {
+    const body: unknown = await c.req.json().catch(() => undefined);
+    if (!Array.isArray(body)) return c.json({ error: 'Expected a list of searches.' }, 400);
+    const searches = parseSavedSearches(body);
+    await storage.writeSearches(searches);
+    return c.json(searches);
+  });
+
   // Backup: the local version never puts the API key into the file (it stays in .env).
-  app.get('/api/backup', async (c) => c.json(makeBackup(await storage.readProfile(), await storage.listLetters())));
+  app.get('/api/backup', async (c) =>
+    c.json(makeBackup({ profile: await storage.readProfile(), letters: await storage.listLetters(), searches: await storage.readSearches() })),
+  );
 
   app.post('/api/backup', async (c) => {
     const { backup, error } = parseBackup(await c.req.json().catch(() => undefined));
@@ -195,6 +208,7 @@ export function createApp(options: AppOptions = {}) {
     for (const imported of backup.letters) {
       await storage.writeLetters(mergeLetterFiles(await storage.readLetters(imported.refnr), imported));
     }
+    await storage.writeSearches(mergeSavedSearches(await storage.readSearches(), backup.searches));
     return c.json({ letters: backup.letters.length });
   });
 

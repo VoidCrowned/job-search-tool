@@ -1,8 +1,9 @@
-// One file with everything personal: profile and letters (and, in the online version, optionally the key).
+// One file with everything personal: profile, letters and saved searches (and, in the online version, optionally the key).
 // Used to keep a copy, or to move to another browser or computer.
 import { isValidApiKey } from './apiKey.ts';
 import { MAX_CONFIRMED, MAX_LETTER_LENGTH, MAX_VERSIONS, type LetterFile, type LetterVersion } from './letter.ts';
 import { parseProfile, type Profile } from './profile.ts';
+import { parseSavedSearches, type SavedSearch } from './savedSearches.ts';
 
 export const BACKUP_APP = 'job-search-tool';
 export const BACKUP_VERSION = 1;
@@ -15,6 +16,8 @@ export interface Backup {
   exportedAt: string;
   profile: Profile;
   letters: LetterFile[];
+  /** Missing in backups made before #107. */
+  searches: SavedSearch[];
   /** Only when the person chose to include it (online version). */
   apiKey?: string;
 }
@@ -71,13 +74,21 @@ export function parseBackup(input: unknown): { backup?: Backup; skipped: number;
     exportedAt: typeof input.exportedAt === 'string' ? input.exportedAt : '',
     profile,
     letters,
+    searches: parseSavedSearches(input.searches),
     ...(apiKey ? { apiKey } : {}),
   };
   return { backup, skipped: raw.length - letters.length };
 }
 
-export function makeBackup(profile: Profile, letters: LetterFile[], apiKey?: string, now = new Date()): Backup {
-  return { app: BACKUP_APP, version: BACKUP_VERSION, exportedAt: now.toISOString(), profile, letters, ...(apiKey ? { apiKey } : {}) };
+export interface BackupContent {
+  profile: Profile;
+  letters: LetterFile[];
+  searches: SavedSearch[];
+  apiKey?: string;
+}
+
+export function makeBackup({ profile, letters, searches, apiKey }: BackupContent, now = new Date()): Backup {
+  return { app: BACKUP_APP, version: BACKUP_VERSION, exportedAt: now.toISOString(), profile, letters, searches, ...(apiKey ? { apiKey } : {}) };
 }
 
 /**
