@@ -44,5 +44,6 @@
 - [x] Colour theme from my terminal colours, clearer buttons (#114)
 - [ ] Plain-language summary of a job ad (#126)
 - [x] Automated accessibility check for every page (#127)
+- [x] One verify.sh for CI and local pushes (#136)
 - [ ] Application tracker (#128)
 - [x] Reading settings: text size, spacing, reading-friendly font (#132)
