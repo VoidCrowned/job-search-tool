@@ -156,6 +156,19 @@ export const ar: Messages = {
     light: 'فاتح',
     dark: 'داكن',
   },
+  reading: {
+    label: 'إعدادات القراءة',
+    textSize: 'حجم النص',
+    smaller: 'نص أصغر',
+    larger: 'نص أكبر',
+    spacing: 'التباعد',
+    normal: 'عادي',
+    wide: 'واسع',
+    font: 'الخط',
+    system: 'النظام',
+    reset: 'إعادة الضبط',
+    fontNote: 'لا تحتوي هذه الخطوط على حروف عربية: يبقى النص العربي بخط النظام.',
+  },
 
   search: {
     what: 'ماذا',

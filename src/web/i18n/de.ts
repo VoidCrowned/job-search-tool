@@ -153,6 +153,19 @@ export const de: Messages = {
     light: 'Hell',
     dark: 'Dunkel',
   },
+  reading: {
+    label: 'Leseeinstellungen',
+    textSize: 'Textgröße',
+    smaller: 'Kleinere Schrift',
+    larger: 'Größere Schrift',
+    spacing: 'Abstände',
+    normal: 'Normal',
+    wide: 'Weit',
+    font: 'Schriftart',
+    system: 'System',
+    reset: 'Zurücksetzen',
+    fontNote: 'Buchstaben, die diese Schriften nicht haben, bleiben in der Systemschrift.',
+  },
 
   search: {
     what: 'Was',

@@ -116,6 +116,13 @@ const SCENARIOS: Record<string, () => Promise<void>> = {
     render(<App />);
     await screen.findAllByRole('link', { name: /Pflege|Koch/ });
   },
+  'reading settings open': async () => {
+    window.history.replaceState(null, '', '/?was=Pflege&wo=Hamburg');
+    render(<App />);
+    await screen.findByText(searchFixture.ergebnisliste[0].stellenangebotsTitel);
+    fireEvent.click(document.querySelector<HTMLButtonElement>('.reading-button')!);
+    await waitFor(() => expect(document.getElementById('reading-panel')).not.toBeNull());
+  },
   'not found': async () => {
     window.history.replaceState(null, '', '/nowhere');
     render(<App />);

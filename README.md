@@ -33,6 +33,10 @@ To steer how Claude writes (tone, length, what to stress), fill in **Instruction
 
 Each letter costs about 8 cents with the default model (Claude Opus 5.5). `npm run letter:check -- --ai` tests the setup with one fictional letter. Through OpenRouter, the automatic retry on another model after a refusal isn't available.
 
+## Reading settings
+
+The **Aa** button in the header changes the text size (up to 150 %), the spacing and the font: [Atkinson Hyperlegible Next](https://www.brailleinstitute.org/freefont/) or [OpenDyslexic](https://opendyslexic.org/). Both fonts cover Latin letters only.
+
 ## Online version
 
 The online version is the same website, but everything personal stays in your browser: profile, letters, saved searches and your API key (sent only to OpenRouter or Anthropic when Claude writes). Job searches go through a small relay on Cloudflare (`worker/`), because the Jobsuche API can't be called from a browser directly. Use **Profile → Backup → Export** to keep a copy of your data.
@@ -54,4 +58,4 @@ Anything personal (profile, letters, saved searches, API key) stays in `.env` an
 
 ## Licence
 
-[WTFPL](LICENSE)
+[WTFPL](LICENSE). The two reading fonts are under the SIL Open Font License 1.1.
