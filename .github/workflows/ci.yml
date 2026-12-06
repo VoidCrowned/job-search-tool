@@ -3,11 +3,18 @@ on:
   push:
     branches: [main]
   pull_request:
+permissions:
+  contents: read
+  issues: read
+  pull-requests: read
 jobs:
   check:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # roadmap-check compares this branch with main
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -16,3 +23,5 @@ jobs:
       # Lint, tests, build and the personal-data check. Same script as
       # before a local push.
       - run: ./verify.sh
+        env:
+          GH_TOKEN: ${{ github.token }}
