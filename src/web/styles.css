@@ -51,7 +51,7 @@
   color-scheme: dark;
   /* Dark: the "void_dark" terminal scheme. Muted text is a mix of bright black and foreground, for contrast. */
   --bg: #0a0514;
-  --surface: #0f081f;
+  --surface: #1a0d33;
   --surface-inset: #0a0514;
   --text: #bbb1fe;
   --strong: #e4e4ff;
@@ -69,7 +69,7 @@
   --success: #53b800;
   --badge: #3b2c66;
   --badge-text: #e4e4ff;
-  --notice: color-mix(in srgb, #0098ff 14%, #0f081f);
+  --notice: color-mix(in srgb, #0098ff 14%, #1a0d33);
   --notice-border: #0098ff;
   --focus: #8dfffa;
   --shadow: rgb(0 0 0 / 0.5);
@@ -80,7 +80,7 @@
     color-scheme: dark;
     /* Dark: the "void_dark" terminal scheme. Muted text is a mix of bright black and foreground, for contrast. */
     --bg: #0a0514;
-    --surface: #0f081f;
+    --surface: #1a0d33;
     --surface-inset: #0a0514;
     --text: #bbb1fe;
     --strong: #e4e4ff;
@@ -98,7 +98,7 @@
     --success: #53b800;
     --badge: #3b2c66;
     --badge-text: #e4e4ff;
-    --notice: color-mix(in srgb, #0098ff 14%, #0f081f);
+    --notice: color-mix(in srgb, #0098ff 14%, #1a0d33);
     --notice-border: #0098ff;
     --focus: #8dfffa;
     --shadow: rgb(0 0 0 / 0.5);

@@ -37,7 +37,7 @@ const PAIRS = [
 
 describe('theme colours', () => {
   it('dark uses the void_dark terminal colours', () => {
-    expect(dark).toMatchObject({ bg: '#0a0514', surface: '#0f081f', text: '#bbb1fe', strong: '#e4e4ff', border: '#3b2c66', accent: '#8372fd', primary: '#6235ff', link: '#6ccbff', error: '#ff3e85', success: '#53b800', focus: '#8dfffa' });
+    expect(dark).toMatchObject({ bg: '#0a0514', surface: '#1a0d33', text: '#bbb1fe', strong: '#e4e4ff', border: '#3b2c66', accent: '#8372fd', primary: '#6235ff', link: '#6ccbff', error: '#ff3e85', success: '#53b800', focus: '#8dfffa' });
   });
 
   it('the media-query dark block matches the explicit dark theme', () => {
