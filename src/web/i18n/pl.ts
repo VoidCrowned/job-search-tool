@@ -165,6 +165,19 @@ export const pl: Messages = {
     light: 'Jasny',
     dark: 'Ciemny',
   },
+  reading: {
+    label: 'Ustawienia czytania',
+    textSize: 'Rozmiar tekstu',
+    smaller: 'Mniejszy tekst',
+    larger: 'Większy tekst',
+    spacing: 'Odstępy',
+    normal: 'Normalne',
+    wide: 'Szerokie',
+    font: 'Czcionka',
+    system: 'Systemowa',
+    reset: 'Resetuj',
+    fontNote: 'Litery, których te czcionki nie mają, pozostają w czcionce systemowej.',
+  },
 
   search: {
     what: 'Co',

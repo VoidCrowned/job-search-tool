@@ -32,7 +32,7 @@ const PAIRS = [
   ['text', 'bg'], ['text', 'surface'], ['strong', 'surface'], ['muted', 'bg'], ['muted', 'surface'],
   ['link', 'surface'], ['link', 'bg'], ['error', 'surface'], ['accent', 'surface'], ['success', 'surface'],
   ['on-accent', 'accent'], ['on-primary', 'primary'], ['on-primary-hover', 'primary-hover'], ['on-error', 'error'],
-  ['badge-text', 'badge'],
+  ['badge-text', 'badge'], ['muted', 'surface-inset'], ['strong', 'badge'],
 ] as const;
 
 describe('theme colours', () => {

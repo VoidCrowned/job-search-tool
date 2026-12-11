@@ -153,6 +153,19 @@ export const es: Messages = {
     light: 'Claro',
     dark: 'Oscuro',
   },
+  reading: {
+    label: 'Ajustes de lectura',
+    textSize: 'Tamaño del texto',
+    smaller: 'Texto más pequeño',
+    larger: 'Texto más grande',
+    spacing: 'Espaciado',
+    normal: 'Normal',
+    wide: 'Amplio',
+    font: 'Fuente',
+    system: 'Sistema',
+    reset: 'Restablecer',
+    fontNote: 'Las letras que estas fuentes no tienen se muestran con la fuente del sistema.',
+  },
 
   search: {
     what: 'Qué',

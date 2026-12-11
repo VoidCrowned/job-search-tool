@@ -106,7 +106,7 @@
 }
 
 * { box-sizing: border-box; }
-body { margin: 0; }
+body { margin: 0; overflow-wrap: break-word; }
 a { color: var(--link); }
 h1, h2, h3 { color: var(--strong); }
 input[type='checkbox'] { accent-color: var(--accent); }
@@ -116,8 +116,8 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: non
 .lang-list:focus-visible { outline: none; }
 .lang-list li.active { outline: 2px solid transparent; }
 
-.page { max-width: 960px; margin: 0 auto; padding: var(--space-4) var(--space-5) var(--space-7); }
-.site-header { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); padding: var(--space-2) 0 var(--space-4); }
+.page { max-width: 60rem; margin: 0 auto; padding: var(--space-4) var(--space-5) var(--space-7); }
+.site-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4); padding: var(--space-2) 0 var(--space-4); }
 .header-controls { display: flex; gap: var(--space-2); align-items: center; }
 .header-control select { padding: var(--space-1) var(--space-2); }
 /* Language and theme switches */
@@ -232,7 +232,7 @@ button.primary, .button.primary {
 .filters summary { cursor: pointer; color: var(--muted); font-size: var(--text-sm); }
 .filters[open] summary { margin-bottom: var(--space-3); }
 .filters .row { margin-bottom: var(--space-3); }
-fieldset { border: 0; padding: 0; margin: 0 0 var(--space-3); display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); }
+fieldset { min-width: 0; border: 0; padding: 0; margin: 0 0 var(--space-3); display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); }
 legend { font-size: var(--text-sm); color: var(--muted); margin-bottom: var(--space-1); width: 100%; }
 label.check { display: inline-flex; gap: var(--space-2); align-items: center; font-size: var(--text-md); }
 
@@ -280,7 +280,7 @@ button, .button { font-weight: 600; }
 .job-card:hover { border-color: var(--accent); box-shadow: 0 4px 16px var(--shadow); }
 .saved-row { transition: border-color 0.15s; }
 .saved-row:hover { border-color: var(--accent); }
-.card-head { display: grid; grid-template-columns: 44px 1fr; gap: var(--space-3); align-items: start; }
+.card-head { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: var(--space-3); align-items: start; }
 .card-text { min-width: 0; }
 .card-text .company { font-size: var(--text-sm); font-weight: 500; }
 .card-logo { width: 44px; height: 44px; border-radius: var(--radius); border: 1px solid var(--border); background: #fff; object-fit: contain; padding: 3px; }
@@ -310,7 +310,7 @@ button, .button { font-weight: 600; }
 }
 .facts {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(14rem, 100%), 1fr));
   gap: var(--space-3) var(--space-5);
   background: var(--surface);
   border: 1px solid var(--border);
@@ -346,7 +346,7 @@ button, .button { font-weight: 600; }
 .profile-page h1 { margin: 0 0 var(--space-1); font-size: var(--text-2xl); }
 .profile-section {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(16rem, 100%), 1fr));
   gap: var(--space-3) var(--space-4);
   background: var(--surface);
   border: 1px solid var(--border);
@@ -360,9 +360,9 @@ button, .button { font-weight: 600; }
 .profile-field.field-desiredRoles, .profile-field.field-skills, .profile-field.field-notes, .profile-field.field-cv, .profile-field.field-instructions { grid-column: 1 / -1; }
 /* API key: explanation first with room to breathe, entry at the end (right, or left in right-to-left languages). */
 .key-section { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--space-4) var(--space-7); }
-.key-info { flex: 1 1 22rem; }
+.key-info { flex: 1 1 min(22rem, 100%); min-width: 0; }
 .key-info p { margin: 0 0 var(--space-2); }
-.key-entry { flex: 0 1 20rem; margin-inline-start: auto; display: flex; flex-direction: column; gap: var(--space-2); }
+.key-entry { flex: 0 1 min(20rem, 100%); min-width: 0; margin-inline-start: auto; display: flex; flex-direction: column; gap: var(--space-2); }
 .key-actions { display: flex; gap: var(--space-3); flex-wrap: wrap; }
 .backup-section { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); }
 .backup-section .section-title { font-size: var(--text-md); margin: 0; }
@@ -444,3 +444,52 @@ button.primary:disabled { opacity: 0.5; cursor: default; }
 /* Short single lines still line up with the rest of the page (right), only long texts start on the left. */
 /* Fields line up on the right like the rest of the page; Latin text inside them still runs left to right. */
 [dir='rtl'] :is(.company, .facts dd, .saved-title, .version-preview, input, textarea) { text-align: right; }
+
+/* Reading settings (#132): data-text-size, data-spacing and data-font on <html>, set by reading.tsx and theme-init.js. */
+/* Text size scales the root font, so everything sized in rem grows with it (the page width too). */
+:root[data-text-size='115'] { font-size: 115%; }
+:root[data-text-size='130'] { font-size: 130%; }
+:root[data-text-size='150'] { font-size: 150%; }
+:root[data-spacing='wide'] { line-height: 1.8; letter-spacing: 0.03em; word-spacing: 0.1em; }
+:root[data-spacing='wide'] :is(.description, .letter-text) { line-height: 1.9; }
+/* Arabic letters are joined: extra letter spacing would pull them apart, so Arabic gets line and word spacing only. */
+:root[data-spacing='wide']:lang(ar) { letter-spacing: normal; }
+:root[data-spacing='wide'] .description :is(p, ul, ol) { margin-block: 1.2em; }
+:root[data-font='atkinson'] { font-family: 'Atkinson Hyperlegible Next', system-ui, -apple-system, 'Segoe UI', sans-serif; }
+:root[data-font='opendyslexic'] { font-family: 'OpenDyslexic', system-ui, -apple-system, 'Segoe UI', sans-serif; }
+.header-controls { flex-wrap: wrap; }
+.reading-select { position: relative; }
+.reading-button { font-weight: 700; padding: 0 var(--space-3); }
+.reading-panel {
+  position: absolute; inset-inline-end: 0; top: calc(100% + 4px); z-index: 20;
+  width: max-content; max-width: min(24rem, calc(100vw - 2rem));
+  display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: var(--surface); border: 1px solid var(--border); border-radius: 6px;
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.18);
+}
+.reading-panel:focus-visible { outline: none; }
+.reading-group { margin: 0; display: flex; flex-direction: column; gap: var(--space-1); align-self: stretch; align-items: flex-start; }
+.reading-legend { font-size: var(--text-sm); color: var(--muted); }
+.size-stepper { display: flex; align-items: center; gap: var(--space-2); }
+.size-stepper button { min-width: 2.5rem; }
+.size-stepper output { min-width: 3.5rem; text-align: center; font-variant-numeric: tabular-nums; }
+.segments { display: flex; flex-wrap: wrap; border: 1px solid var(--border); border-radius: 6px; padding: 2px; gap: 2px; background: var(--surface-inset); }
+.segment { position: relative; padding: var(--space-1) var(--space-3); border-radius: 4px; cursor: pointer; color: var(--muted); }
+.segment input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.segment:hover { color: var(--strong); background: var(--badge); }
+.segment:has(input:checked) { background: var(--badge); color: var(--badge-text); font-weight: 600; }
+.segment:has(input:focus-visible) { outline: 2px solid var(--focus); outline-offset: 1px; }
+.reading-note { margin: 0; font-size: var(--text-sm); color: var(--muted); }
+/* Large text on a narrow screen: let the navigation and long words wrap instead of widening the page. */
+.site-nav { flex-wrap: wrap; min-width: 0; }
+:is(h1, h2, h3, .button, .job-card) { overflow-wrap: anywhere; }
+@media (max-width: 40rem) {
+  /* The panel spans the header instead of hanging off the "Aa" button, so it never leaves the screen. */
+  .site-header { position: relative; }
+  .reading-select { position: static; }
+  .reading-panel { inset-inline: 0; width: auto; max-width: none; }
+}
+.row > label { min-width: 0; }
+:is(input:not([type='checkbox']), select) { min-width: 0; max-width: 100%; }
+.segments.stacked { flex-direction: column; flex-wrap: nowrap; align-self: stretch; }
